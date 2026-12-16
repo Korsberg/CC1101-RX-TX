@@ -69,6 +69,22 @@ switch:
 
 Repetitionsvärdena är exempel. Anpassa dem efter hur din sändare upprepar kommandona. Förvara dina råkoder, nätverksuppgifter och inspelningsloggar lokalt.
 
+## Temperatur och luftfuktighet med Telldus FT007TH
+
+[Paketet telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) stöder upp till fyra Telldus FT007TH (313160) på 433,92 MHz. Varje plats har en temperatursensor och en luftfuktighetssensor i Home Assistant. Paketet använder den befintliga `remote_receiver:` med GPIO4 och kontrollerar paketens CRC.
+
+1. Lägg paketfilen bredvid huvudfilen.
+2. Lägg till paketet på rotnivå i huvudfilen. Om `packages:` redan finns lägger du till raden där.
+
+```yaml
+packages:
+  telldus_ft007th: !include telldus-ft007th-4-givare.yaml
+```
+
+3. Installera och öppna ESPHome-loggen. Vänta på en sändning från varje givare och leta efter loggtaggen `telldus_ft007th`. Där visas ID, temperatur och luftfuktighet även innan ID:t har konfigurerats.
+4. Ange dina egna ID:n i `ft007th_sensor_id_1` till `ft007th_sensor_id_4` i paketfilen. Värdet `256` lämnar en plats inaktiv. Om du använder flera FT007TH väljer du olika kanaler med DIP-brytarna i batterifacket.
+5. Vid behov anger du en temperaturkorrigering i `ft007th_temperature_offset_1` till `ft007th_temperature_offset_4`. Standard är `0.0` °C. Om givaren visar 0,7 °C för högt använder du `-0.7` för den platsen. Installera efter ändringen.
+
 ## Dokumentation
 
 - [CC1101 i ESPHome](https://esphome.io/components/cc1101/)
