@@ -1,6 +1,6 @@
-# Lägg till i packages: telldus_ft007th: !include telldus-ft007th-4-givare.yaml
+# Add under packages: telldus_ft007th: !include telldus-ft007th-4-givare.yaml
 substitutions:
-  # Ange egna givar-ID:n (0–255). 256 lämnar platsen inaktiv.
+  # Set your own sensor IDs (0–255). Use 256 to leave a slot inactive.
   ft007th_sensor_id_1: "256"
   ft007th_sensor_id_2: "256"
   ft007th_temperature_offset_2: "0.0"
@@ -8,11 +8,11 @@ substitutions:
   ft007th_temperature_offset_3: "0.0"
   ft007th_sensor_id_4: "256"
   ft007th_temperature_offset_4: "0.0"
-  ft007th_temperature_offset_1: "0.0"  # Korrigering i °C
+  ft007th_temperature_offset_1: "0.0"  # Temperature offset in °C
 
 sensor:
   - platform: template
-    name: "Telldus givare 1 Temperatur"
+    name: "Telldus Sensor 1 Temperature"
     id: ft007th_temperature_1
     device_class: temperature
     state_class: measurement
@@ -23,7 +23,7 @@ sensor:
       - offset: ${ft007th_temperature_offset_1}
 
   - platform: template
-    name: "Telldus givare 1 Luftfuktighet"
+    name: "Telldus Sensor 1 Humidity"
     id: ft007th_humidity_1
     device_class: humidity
     state_class: measurement
@@ -32,7 +32,7 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "Telldus givare 2 Temperatur"
+    name: "Telldus Sensor 2 Temperature"
     id: ft007th_temperature_2
     device_class: temperature
     state_class: measurement
@@ -43,7 +43,7 @@ sensor:
       - offset: ${ft007th_temperature_offset_2}
 
   - platform: template
-    name: "Telldus givare 2 Luftfuktighet"
+    name: "Telldus Sensor 2 Humidity"
     id: ft007th_humidity_2
     device_class: humidity
     state_class: measurement
@@ -52,7 +52,7 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "Telldus givare 3 Temperatur"
+    name: "Telldus Sensor 3 Temperature"
     id: ft007th_temperature_3
     device_class: temperature
     state_class: measurement
@@ -63,7 +63,7 @@ sensor:
       - offset: ${ft007th_temperature_offset_3}
 
   - platform: template
-    name: "Telldus givare 3 Luftfuktighet"
+    name: "Telldus Sensor 3 Humidity"
     id: ft007th_humidity_3
     device_class: humidity
     state_class: measurement
@@ -72,7 +72,7 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "Telldus givare 4 Temperatur"
+    name: "Telldus Sensor 4 Temperature"
     id: ft007th_temperature_4
     device_class: temperature
     state_class: measurement
@@ -83,7 +83,7 @@ sensor:
       - offset: ${ft007th_temperature_offset_4}
 
   - platform: template
-    name: "Telldus givare 4 Luftfuktighet"
+    name: "Telldus Sensor 4 Humidity"
     id: ft007th_humidity_4
     device_class: humidity
     state_class: measurement
@@ -91,14 +91,14 @@ sensor:
     accuracy_decimals: 0
     update_interval: never
 
-# Slås ihop med remote_receiver i huvudfilen, där pin och dump anges.
+# Merges with remote_receiver in the main configuration, which sets pin and dump.
 remote_receiver:
   on_raw:
     then:
       - lambda: |-
-          // Åtta bitar för synk, följt av fem byte. Slutpausen får saknas.
+          // Eight sync bits followed by five bytes. The final gap is optional.
           constexpr size_t bit_count = 48;
-          // En kort störpuls kan komma före synken.
+          // A short noise pulse may precede the sync bits.
           const size_t start = (x.size() >= 97 && x[0] > 0 && x[0] < 300) ? 2 : 0;
           if (x.size() < start + bit_count * 2 - 1) return;
 
