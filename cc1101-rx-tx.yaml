@@ -1,4 +1,4 @@
-# CC1101 med separata RX- och TX-pinnar.
+# CC1101 with separate RX and TX pins.
 esphome:
   name: cc1101-rx-tx
   friendly_name: CC1101 RX TX
