@@ -11,18 +11,20 @@ Use an **ESP32-S3 and CC1101** to capture **433.92 MHz** radio signals. Add your
 
 ## Wiring
 
-Follow the labels on the CC1101 module. The physical pin order can vary between boards.
+The pin numbers below follow the **Ebyte E07-M1101D-SMA** 8-pin module header. CC1101 boards can use different layouts. Match the signal labels on your board and identify pin 1 before connecting power.
 
-| CC1101 | ESP32-S3 | Function |
-| --- | --- | --- |
-| VCC | 3V3 | 3.3 V power supply |
-| GND | GND | Common ground |
-| SCK / SCLK | GPIO7 | SPI clock |
-| MOSI / SI | GPIO8 | Data from ESP32 to CC1101 |
-| MISO / SO | GPIO9 | Data from CC1101 to ESP32 |
-| CSN / CS | GPIO6 | SPI chip select |
-| GDO2 | GPIO4 | RX, received pulses to the ESP32 |
-| GDO0 | GPIO5 | TX, pulses from the ESP32 to the CC1101 |
+| Module pin | CC1101 signal | ESP32-S3 | Function |
+| --- | --- | --- | --- |
+| 1 | GND | GND | Common ground |
+| 2 | VCC | 3V3 | 3.3 V power supply |
+| 3 | GDO0 | GPIO5 | TX pulses from ESP32-S3 to CC1101 |
+| 4 | CSN / CS | GPIO6 | SPI chip select |
+| 5 | SCK / SCLK | GPIO7 | SPI clock |
+| 6 | MOSI / SI | GPIO8 | SPI data from ESP32-S3 to CC1101 |
+| 7 | MISO / SO / GDO1 | GPIO9 | SPI data from CC1101 to ESP32-S3 |
+| 8 | GDO2 | GPIO4 | RX pulses from CC1101 to ESP32-S3 |
+
+[Ebyte module pinout and connector orientation (PDF)](https://techfun.hu/wp-content/uploads/2020/10/E07-M1101D-SMA_Usermanual_EN_v1.30.pdf#page=6)
 
 Connect the 433 MHz antenna to the module's antenna connector. The YAML configures ASK/OOK, switches the radio to TX for each transmission, and returns it to RX afterward.
 
