@@ -87,6 +87,27 @@ The [FT007TH package](telldus-ft007th-4-givare.yaml) supports up to four Telldus
 4. Set `ft007th_sensor_id_1` through `ft007th_sensor_id_4` in the package file to your own sensor IDs. The value `256` leaves a slot inactive. Choose a different channel for each FT007TH using the DIP switches in the battery compartment.
 5. For each sensor that needs an adjustment, set its offset using `ft007th_temperature_offset_1` through `ft007th_temperature_offset_4`. The default is `0.0` °C. If a sensor reads 0.7 °C too high, use `-0.7` for that slot. Reinstall after making changes.
 
+## Home Assistant dashboard and automation
+
+| File | Purpose |
+| --- | --- |
+| [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) | ESPHome configuration for the ESP32-S3 and CC1101 |
+| [telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) | Optional ESPHome package for four temperature and humidity sensors |
+| [home-assistant/dashboards/telldus-433mhz.yaml](home-assistant/dashboards/telldus-433mhz.yaml) | Five-view Sections dashboard, including the solar schedule editor |
+| [home-assistant/packages/telldus_solar_schedule.yaml](home-assistant/packages/telldus_solar_schedule.yaml) | Home Assistant package with one automation, a parallel delay script, and per-device schedule helpers |
+
+1. Set up ESPHome and your physical switches first. Replace the `switch.example_*` IDs with your own switch IDs in both Home Assistant files. Replace the example climate and motion entity IDs in the dashboard if you use those features. Each example RF test switch is optional. Remove its cards and references if you do not have a corresponding switch.
+2. Copy the package into your Home Assistant packages directory. If you already use `!include_dir_named` for packages, keep the underscore in `telldus_solar_schedule.yaml`. For an explicit include, the entry goes under `homeassistant: → packages:`.
+
+   ```yaml
+   homeassistant:
+     packages:
+       telldus_solar_schedule: !include packages/telldus_solar_schedule.yaml
+   ```
+
+3. Check Home Assistant's configuration and reload the YAML helpers, scripts, and automations, or restart Home Assistant. Install [Mushroom](https://github.com/piitaya/lovelace-mushroom) and paste the dashboard example into the dashboard's raw configuration editor.
+4. On **Overview**, tap the chips to include or exclude devices. On **Solar schedule**, select **Follow the sun**, **Sunset + fixed off time**, or **Fixed times** for each device. Solar events use a separate random delay of 0–5 minutes per device. Fixed times run at the selected time. Set the desired clock times before enabling a fixed-time schedule.
+
 ## Documentation
 
 - [CC1101 in ESPHome](https://esphome.io/components/cc1101/)
