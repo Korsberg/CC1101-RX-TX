@@ -106,7 +106,18 @@ The [FT007TH package](telldus-ft007th-4-givare.yaml) supports up to four Telldus
    ```
 
 3. Check Home Assistant's configuration and reload the YAML helpers, scripts, and automations, or restart Home Assistant. Install [Mushroom](https://github.com/piitaya/lovelace-mushroom) and paste the dashboard example into the dashboard's raw configuration editor.
-4. On **Overview**, tap the chips to include or exclude devices. On **Solar schedule**, select **Follow the sun**, **Sunset + fixed off time**, or **Fixed times** for each device. Solar events use a separate random delay of 0–5 minutes per device. Fixed times run at the selected time. Set the desired clock times before enabling a fixed-time schedule.
+
+### Scheduling lights and outlets
+
+On **Overview**, tap a device's chip to include it in the schedule or pause it. On **Solar schedule**, choose a mode for each device and set any clock times shown. Changing these settings takes effect at the next matching event.
+
+| Mode | Turns on | Turns off |
+| --- | --- | --- |
+| **Follow the sun** | Sunset + a random delay of 0–5 minutes | Sunrise + a new random delay of 0–5 minutes |
+| **Sunset + fixed off time** | Sunset + a random delay of 0–5 minutes | Your chosen off time |
+| **Fixed times** | Your chosen on time | Your chosen off time |
+
+Each device draws its own delay for solar events. Fixed times use Home Assistant's local time. For example, set a porch light to **Sunset + fixed off time** and choose **23:00** to have it turn on around sunset and turn off at 11 p.m. Set the desired clock times before enabling a fixed-time schedule.
 
 ## Documentation
 
