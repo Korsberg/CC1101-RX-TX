@@ -1,0 +1,416 @@
+input_boolean:
+  telldus_solar_outdoor_front:
+    name: Solar schedule · Front outdoor light
+  telldus_solar_outdoor_side:
+    name: Solar schedule · Side outdoor light
+  telldus_solar_outdoor_bedroom:
+    name: Solar schedule · Bedroom outdoor light
+  telldus_solar_outdoor_living_room:
+    name: Solar schedule · Living room outdoor light
+  telldus_solar_office:
+    name: Solar schedule · Office light
+  telldus_solar_hall:
+    name: Solar schedule · Hall light
+  telldus_solar_living_room:
+    name: Solar schedule · Living room light
+  telldus_solar_basement:
+    name: Solar schedule · Basement light
+  telldus_solar_nexa_1:
+    name: Solar schedule · Nexa 1
+  telldus_solar_nexa_2:
+    name: Solar schedule · Nexa 2
+  telldus_solar_outdoor_outlet:
+    name: Solar schedule · Outdoor outlet
+  telldus_solar_outlet_1:
+    name: Solar schedule · Outlet 1
+  telldus_solar_outlet_2:
+    name: Solar schedule · Outlet 2
+input_select:
+  telldus_solar_outdoor_front_mode:
+    name: Front outdoor light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_outdoor_side_mode:
+    name: Side outdoor light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_outdoor_bedroom_mode:
+    name: Bedroom outdoor light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_outdoor_living_room_mode:
+    name: Living room outdoor light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_office_mode:
+    name: Office light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_hall_mode:
+    name: Hall light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_living_room_mode:
+    name: Living room light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_basement_mode:
+    name: Basement light · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_nexa_1_mode:
+    name: Nexa 1 · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_nexa_2_mode:
+    name: Nexa 2 · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_outdoor_outlet_mode:
+    name: Outdoor outlet · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_outlet_1_mode:
+    name: Outlet 1 · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+  telldus_solar_outlet_2_mode:
+    name: Outlet 2 · Schedule mode
+    options:
+    - Follow the sun
+    - Sunset + fixed off time
+    - Fixed times
+input_datetime:
+  telldus_solar_outdoor_front_on:
+    name: Front outdoor light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_front_off:
+    name: Front outdoor light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_side_on:
+    name: Side outdoor light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_side_off:
+    name: Side outdoor light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_bedroom_on:
+    name: Bedroom outdoor light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_bedroom_off:
+    name: Bedroom outdoor light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_living_room_on:
+    name: Living room outdoor light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_living_room_off:
+    name: Living room outdoor light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_office_on:
+    name: Office light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_office_off:
+    name: Office light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_hall_on:
+    name: Hall light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_hall_off:
+    name: Hall light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_living_room_on:
+    name: Living room light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_living_room_off:
+    name: Living room light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_basement_on:
+    name: Basement light · On time
+    has_date: false
+    has_time: true
+  telldus_solar_basement_off:
+    name: Basement light · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_nexa_1_on:
+    name: Nexa 1 · On time
+    has_date: false
+    has_time: true
+  telldus_solar_nexa_1_off:
+    name: Nexa 1 · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_nexa_2_on:
+    name: Nexa 2 · On time
+    has_date: false
+    has_time: true
+  telldus_solar_nexa_2_off:
+    name: Nexa 2 · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_outlet_on:
+    name: Outdoor outlet · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outdoor_outlet_off:
+    name: Outdoor outlet · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_outlet_1_on:
+    name: Outlet 1 · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outlet_1_off:
+    name: Outlet 1 · Off time
+    has_date: false
+    has_time: true
+  telldus_solar_outlet_2_on:
+    name: Outlet 2 · On time
+    has_date: false
+    has_time: true
+  telldus_solar_outlet_2_off:
+    name: Outlet 2 · Off time
+    has_date: false
+    has_time: true
+script:
+  telldus_solar_delay:
+    alias: Telldus · individual solar delay
+    mode: parallel
+    max: 26
+    sequence:
+    - delay:
+        seconds: '{{ range(0, 301) | random }}'
+    - condition: template
+      value_template: '{{ is_state(schedule_enabled, ''on'') and is_state(schedule_mode, expected_mode) }}'
+    - action: homeassistant.{{ command }}
+      target:
+        entity_id: '{{ device }}'
+automation:
+- id: telldus_solar_schedule
+  alias: Telldus · dashboard-controlled solar schedule
+  mode: single
+  triggers:
+  - trigger: sun
+    event: sunset
+    id: sunset
+  - trigger: sun
+    event: sunrise
+    id: sunrise
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_front_on
+    id: telldus_solar_outdoor_front_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_front_off
+    id: telldus_solar_outdoor_front_off
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_side_on
+    id: telldus_solar_outdoor_side_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_side_off
+    id: telldus_solar_outdoor_side_off
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_bedroom_on
+    id: telldus_solar_outdoor_bedroom_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_bedroom_off
+    id: telldus_solar_outdoor_bedroom_off
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_living_room_on
+    id: telldus_solar_outdoor_living_room_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_living_room_off
+    id: telldus_solar_outdoor_living_room_off
+  - trigger: time
+    at: input_datetime.telldus_solar_office_on
+    id: telldus_solar_office_on
+  - trigger: time
+    at: input_datetime.telldus_solar_office_off
+    id: telldus_solar_office_off
+  - trigger: time
+    at: input_datetime.telldus_solar_hall_on
+    id: telldus_solar_hall_on
+  - trigger: time
+    at: input_datetime.telldus_solar_hall_off
+    id: telldus_solar_hall_off
+  - trigger: time
+    at: input_datetime.telldus_solar_living_room_on
+    id: telldus_solar_living_room_on
+  - trigger: time
+    at: input_datetime.telldus_solar_living_room_off
+    id: telldus_solar_living_room_off
+  - trigger: time
+    at: input_datetime.telldus_solar_basement_on
+    id: telldus_solar_basement_on
+  - trigger: time
+    at: input_datetime.telldus_solar_basement_off
+    id: telldus_solar_basement_off
+  - trigger: time
+    at: input_datetime.telldus_solar_nexa_1_on
+    id: telldus_solar_nexa_1_on
+  - trigger: time
+    at: input_datetime.telldus_solar_nexa_1_off
+    id: telldus_solar_nexa_1_off
+  - trigger: time
+    at: input_datetime.telldus_solar_nexa_2_on
+    id: telldus_solar_nexa_2_on
+  - trigger: time
+    at: input_datetime.telldus_solar_nexa_2_off
+    id: telldus_solar_nexa_2_off
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_outlet_on
+    id: telldus_solar_outdoor_outlet_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outdoor_outlet_off
+    id: telldus_solar_outdoor_outlet_off
+  - trigger: time
+    at: input_datetime.telldus_solar_outlet_1_on
+    id: telldus_solar_outlet_1_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outlet_1_off
+    id: telldus_solar_outlet_1_off
+  - trigger: time
+    at: input_datetime.telldus_solar_outlet_2_on
+    id: telldus_solar_outlet_2_on
+  - trigger: time
+    at: input_datetime.telldus_solar_outlet_2_off
+    id: telldus_solar_outlet_2_off
+  actions:
+  - variables:
+      event_id: '{{ trigger.id if trigger is defined else '''' }}'
+  - repeat:
+      for_each:
+      - schedule_enabled: input_boolean.telldus_solar_outdoor_front
+        device: switch.example_outdoor_front
+        schedule_mode: input_select.telldus_solar_outdoor_front_mode
+        on_id: telldus_solar_outdoor_front_on
+        off_id: telldus_solar_outdoor_front_off
+      - schedule_enabled: input_boolean.telldus_solar_outdoor_side
+        device: switch.example_outdoor_side
+        schedule_mode: input_select.telldus_solar_outdoor_side_mode
+        on_id: telldus_solar_outdoor_side_on
+        off_id: telldus_solar_outdoor_side_off
+      - schedule_enabled: input_boolean.telldus_solar_outdoor_bedroom
+        device: switch.example_outdoor_bedroom
+        schedule_mode: input_select.telldus_solar_outdoor_bedroom_mode
+        on_id: telldus_solar_outdoor_bedroom_on
+        off_id: telldus_solar_outdoor_bedroom_off
+      - schedule_enabled: input_boolean.telldus_solar_outdoor_living_room
+        device: switch.example_outdoor_living_room
+        schedule_mode: input_select.telldus_solar_outdoor_living_room_mode
+        on_id: telldus_solar_outdoor_living_room_on
+        off_id: telldus_solar_outdoor_living_room_off
+      - schedule_enabled: input_boolean.telldus_solar_office
+        device: switch.example_office
+        schedule_mode: input_select.telldus_solar_office_mode
+        on_id: telldus_solar_office_on
+        off_id: telldus_solar_office_off
+      - schedule_enabled: input_boolean.telldus_solar_hall
+        device: switch.example_hall
+        schedule_mode: input_select.telldus_solar_hall_mode
+        on_id: telldus_solar_hall_on
+        off_id: telldus_solar_hall_off
+      - schedule_enabled: input_boolean.telldus_solar_living_room
+        device: switch.example_living_room
+        schedule_mode: input_select.telldus_solar_living_room_mode
+        on_id: telldus_solar_living_room_on
+        off_id: telldus_solar_living_room_off
+      - schedule_enabled: input_boolean.telldus_solar_basement
+        device: switch.example_basement
+        schedule_mode: input_select.telldus_solar_basement_mode
+        on_id: telldus_solar_basement_on
+        off_id: telldus_solar_basement_off
+      - schedule_enabled: input_boolean.telldus_solar_nexa_1
+        device: switch.example_nexa_1
+        schedule_mode: input_select.telldus_solar_nexa_1_mode
+        on_id: telldus_solar_nexa_1_on
+        off_id: telldus_solar_nexa_1_off
+      - schedule_enabled: input_boolean.telldus_solar_nexa_2
+        device: switch.example_nexa_2
+        schedule_mode: input_select.telldus_solar_nexa_2_mode
+        on_id: telldus_solar_nexa_2_on
+        off_id: telldus_solar_nexa_2_off
+      - schedule_enabled: input_boolean.telldus_solar_outdoor_outlet
+        device: switch.example_outdoor_outlet
+        schedule_mode: input_select.telldus_solar_outdoor_outlet_mode
+        on_id: telldus_solar_outdoor_outlet_on
+        off_id: telldus_solar_outdoor_outlet_off
+      - schedule_enabled: input_boolean.telldus_solar_outlet_1
+        device: switch.example_outlet_1
+        schedule_mode: input_select.telldus_solar_outlet_1_mode
+        on_id: telldus_solar_outlet_1_on
+        off_id: telldus_solar_outlet_1_off
+      - schedule_enabled: input_boolean.telldus_solar_outlet_2
+        device: switch.example_outlet_2
+        schedule_mode: input_select.telldus_solar_outlet_2_mode
+        on_id: telldus_solar_outlet_2_on
+        off_id: telldus_solar_outlet_2_off
+      sequence:
+      - variables:
+          selected_mode: '{{ states(repeat.item.schedule_mode) }}'
+          command: '{{ ''turn_on'' if event_id in [''sunset'', repeat.item.on_id] else ''turn_off'' }}'
+      - if:
+        - condition: template
+          value_template: |-
+            {{ is_state(repeat.item.schedule_enabled, 'on') and (
+              (event_id == 'sunset' and selected_mode in ['Follow the sun', 'Sunset + fixed off time']) or
+              (event_id == 'sunrise' and selected_mode == 'Follow the sun') or
+              (event_id == repeat.item.on_id and selected_mode == 'Fixed times') or
+              (event_id == repeat.item.off_id and selected_mode in ['Sunset + fixed off time', 'Fixed times'])
+            ) }}
+        then:
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ event_id in [''sunset'', ''sunrise''] }}'
+            sequence:
+            - action: script.turn_on
+              target:
+                entity_id: script.telldus_solar_delay
+              data:
+                variables:
+                  schedule_enabled: '{{ repeat.item.schedule_enabled }}'
+                  schedule_mode: '{{ repeat.item.schedule_mode }}'
+                  expected_mode: '{{ selected_mode }}'
+                  device: '{{ repeat.item.device }}'
+                  command: '{{ command }}'
+          default:
+          - action: homeassistant.{{ command }}
+            target:
+              entity_id: '{{ repeat.item.device }}'
