@@ -119,6 +119,22 @@ On **Overview**, tap a device's chip to include it in the schedule or pause it. 
 
 Each device draws its own delay for solar events. Fixed times use Home Assistant's local time. For example, set a porch light to **Sunset + fixed off time** and choose **23:00** to have it turn on around sunset and turn off at 11 p.m. Set the desired clock times before enabling a fixed-time schedule.
 
+## Dashboard screenshots
+
+The screenshots show a running Home Assistant installation with Swedish labels.
+
+### Overview
+
+Quick controls for lights and outlets, solar schedule chips, and climate readings.
+
+![Telldus dashboard overview](docs/screenshots/telldus-overview.webp)
+
+### Solar schedule
+
+Choose a schedule mode for each device and edit its on and off times when using fixed times.
+
+![Telldus solar schedule with per-device controls](docs/screenshots/telldus-solar-schedule.webp)
+
 ## Documentation
 
 - [CC1101 in ESPHome](https://esphome.io/components/cc1101/)
