@@ -98,8 +98,12 @@ remote_receiver:
       - lambda: |-
           // Eight sync bits followed by five bytes. The final gap is optional.
           constexpr size_t bit_count = 48;
-          // A short noise pulse may precede the sync bits.
-          const size_t start = (x.size() >= 97 && x[0] > 0 && x[0] < 300) ? 2 : 0;
+          // A short noise pulse may precede the sync bits. If the receiver started
+          // in the middle of a gap, the frame begins with a negative value and the
+          // pulses sit on odd indexes.
+          size_t start = 0;
+          if (x.size() >= 97 && x[0] > 0 && x[0] < 300) start = 2;
+          else if (!x.empty() && x[0] < 0) start = 1;
           if (x.size() < start + bit_count * 2 - 1) return;
 
           uint8_t bytes[6]{};

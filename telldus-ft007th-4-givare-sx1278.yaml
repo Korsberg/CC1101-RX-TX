@@ -1,0 +1,163 @@
+# SX1278 variant. Add under packages: telldus_ft007th: !include telldus-ft007th-4-givare-sx1278.yaml
+# Same decoder as telldus-ft007th-4-givare.yaml, plus the RX counter and the RX activity
+# indicator used by sx1278-rx-tx.yaml. Keep on_raw here only, not in the main configuration.
+substitutions:
+  # Set your own sensor IDs (0–255). Use 256 to leave a slot inactive.
+  ft007th_sensor_id_1: "256"
+  ft007th_sensor_id_2: "256"
+  ft007th_temperature_offset_2: "0.0"
+  ft007th_sensor_id_3: "256"
+  ft007th_temperature_offset_3: "0.0"
+  ft007th_sensor_id_4: "256"
+  ft007th_temperature_offset_4: "0.0"
+  ft007th_temperature_offset_1: "0.0"  # Temperature offset in °C
+
+sensor:
+  - platform: template
+    name: "Telldus Sensor 1 Temperature"
+    id: ft007th_temperature_1
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+    filters:
+      - offset: ${ft007th_temperature_offset_1}
+
+  - platform: template
+    name: "Telldus Sensor 1 Humidity"
+    id: ft007th_humidity_1
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+  - platform: template
+    name: "Telldus Sensor 2 Temperature"
+    id: ft007th_temperature_2
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+    filters:
+      - offset: ${ft007th_temperature_offset_2}
+
+  - platform: template
+    name: "Telldus Sensor 2 Humidity"
+    id: ft007th_humidity_2
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+  - platform: template
+    name: "Telldus Sensor 3 Temperature"
+    id: ft007th_temperature_3
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+    filters:
+      - offset: ${ft007th_temperature_offset_3}
+
+  - platform: template
+    name: "Telldus Sensor 3 Humidity"
+    id: ft007th_humidity_3
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+  - platform: template
+    name: "Telldus Sensor 4 Temperature"
+    id: ft007th_temperature_4
+    device_class: temperature
+    state_class: measurement
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+    filters:
+      - offset: ${ft007th_temperature_offset_4}
+
+  - platform: template
+    name: "Telldus Sensor 4 Humidity"
+    id: ft007th_humidity_4
+    device_class: humidity
+    state_class: measurement
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+# Merges with remote_receiver in the main configuration, which sets pin and dump.
+remote_receiver:
+  on_raw:
+    then:
+      # Counts every received frame, including noise.
+      - lambda: |-
+          id(rx_total)++;
+      - lambda: |-
+          // Eight sync bits followed by five bytes. The final gap is optional.
+          constexpr size_t bit_count = 48;
+          // A short noise pulse may precede the sync bits. If the receiver started
+          // in the middle of a gap, the frame begins with a negative value and the
+          // pulses sit on odd indexes.
+          size_t start = 0;
+          if (x.size() >= 97 && x[0] > 0 && x[0] < 300) start = 2;
+          else if (!x.empty() && x[0] < 0) start = 1;
+          if (x.size() < start + bit_count * 2 - 1) return;
+
+          uint8_t bytes[6]{};
+          for (size_t bit = 0; bit < bit_count; bit++) {
+            const int pulse = x[start + bit * 2];
+            const bool short_pulse = pulse >= 300 && pulse <= 700;
+            const bool long_pulse = pulse >= 1150 && pulse <= 1750;
+            if (!short_pulse && !long_pulse) return;
+
+            if (bit < bit_count - 1) {
+              const int gap = x[start + bit * 2 + 1];
+              if (gap < -1250 || gap > -750) return;
+            }
+
+            bytes[bit / 8] = (bytes[bit / 8] << 1) | short_pulse;
+          }
+
+          if (bytes[0] != 0xff || (bytes[1] >> 4) != 4) return;
+
+          uint8_t crc = 0;
+          for (size_t index = 1; index <= 4; index++) {
+            crc ^= bytes[index];
+            for (int bit = 0; bit < 8; bit++) {
+              crc = (crc << 1) ^ ((crc & 0x80) ? 0x31 : 0);
+            }
+          }
+          if (crc != bytes[5] || bytes[4] > 100) return;
+
+          const unsigned sensor_id = ((bytes[1] & 0x0f) << 4) | (bytes[2] >> 4);
+          const unsigned raw_temperature = ((bytes[2] & 0x0f) << 8) | bytes[3];
+          const float temperature = (raw_temperature & 0x07ff) *
+                                    ((raw_temperature & 0x0800) ? -0.1f : 0.1f);
+          const unsigned humidity = bytes[4];
+
+          ESP_LOGI("telldus_ft007th", "ID %u: %.1f C, %u %% RH",
+                   sensor_id, temperature, humidity);
+          id(rx_activity).publish_state(true);
+          id(rx_activity).publish_state(false);
+
+          if (sensor_id == ${ft007th_sensor_id_1}) {
+            id(ft007th_temperature_1).publish_state(temperature);
+            id(ft007th_humidity_1).publish_state(humidity);
+          } else if (sensor_id == ${ft007th_sensor_id_2}) {
+            id(ft007th_temperature_2).publish_state(temperature);
+            id(ft007th_humidity_2).publish_state(humidity);
+          } else if (sensor_id == ${ft007th_sensor_id_3}) {
+            id(ft007th_temperature_3).publish_state(temperature);
+            id(ft007th_humidity_3).publish_state(humidity);
+          } else if (sensor_id == ${ft007th_sensor_id_4}) {
+            id(ft007th_temperature_4).publish_state(temperature);
+            id(ft007th_humidity_4).publish_state(humidity);
+          }
