@@ -1,15 +1,32 @@
 # Telldus 433 MHz in Home Assistant
 
-Use an **ESP32-S3 and CC1101** to capture **433.92 MHz** radio signals. Add your own on/off codes as ESPHome switches for lights and outlets in Home Assistant.
+Replace a Telldus hub with an **ESP32 and a 433.92 MHz radio module** running ESPHome. Capture the on/off codes from your own remotes, control lights and outlets as Home Assistant switches, and receive Telldus FT007TH temperature and humidity sensors.
 
-## Hardware
+Two hardware options are documented. Both send and receive the same 433 MHz signals, so captured codes work on either one.
+
+| | Option A: CC1101 | Option B: SX1278 (Ra-02) |
+| --- | --- | --- |
+| Configuration | [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) | [sx1278-rx-tx.yaml](sx1278-rx-tx.yaml) |
+| Controller | ESP32-S3 | ESP32 DevKit V1 (classic ESP32) |
+| Radio | CC1101, for example Ebyte E07-M1101D-SMA | Ai-Thinker Ra-02 (SX1278) on an 8-pin adapter board |
+| RX and TX data pins | Separate (GDO2 for RX, GDO0 for TX) | Shared (DIO2 for both) |
+| Soldering | None | One wire to the DIO2 pad on the Ra-02 |
+| Antenna connector | SMA (module dependent) | IPEX / u.FL |
+| Status entities | Basic | RF status, TX/RX activity, last codes, counters |
+| Strengths | Simple wiring, widely used for 433 MHz projects | Shielded, factory-tuned module with good receiver selectivity |
+
+Both radios transmit at 10 dBm in these configurations. A good 433 MHz antenna improves range more than extra transmit power. See [Range and transmit power](#range-and-transmit-power).
+
+## Option A: ESP32-S3 and CC1101
+
+### Hardware
 
 - Generic ESP32-S3 with USB power
 - 433 MHz CC1101 module with SPI
 - 433 MHz antenna and jumper wires
 - Telldus transmitter or compatible remote for capturing your own codes
 
-## Wiring
+### Wiring
 
 The pin numbers below follow the **Ebyte E07-M1101D-SMA** 8-pin module header. CC1101 boards can use different layouts. Match the signal labels on your board and identify pin 1 before connecting power.
 
@@ -26,25 +43,116 @@ The pin numbers below follow the **Ebyte E07-M1101D-SMA** 8-pin module header. C
 
 [Ebyte module pinout and connector orientation (PDF)](https://techfun.hu/wp-content/uploads/2020/10/E07-M1101D-SMA_Usermanual_EN_v1.30.pdf#page=6)
 
-Connect the 433 MHz antenna to the module's antenna connector. The YAML configures ASK/OOK, switches the radio to TX for each transmission, and returns it to RX afterward.
+### How it works
+
+Connect the 433 MHz antenna to the module's antenna connector. The YAML configures the CC1101 for ASK/OOK at 433.92 MHz. The CC1101 demodulates incoming signals and outputs the pulses on GDO2, where `remote_receiver` reads them. To transmit, `remote_transmitter` switches the radio to TX (`cc1101.begin_tx`), sends the pulses on GDO0, and returns the radio to RX (`cc1101.begin_rx`) afterward.
+
+Cheap CC1101 boards are sometimes tuned for 868 MHz even when sold as 433 MHz. A module with a known 433 MHz matching network, such as the Ebyte E07-M1101D-SMA, avoids poor range.
+
+## Option B: ESP32 and SX1278 (Ra-02)
+
+### Hardware
+
+- ESP32 DevKit V1 (30-pin, classic ESP32) with USB power
+- Ai-Thinker **Ra-02** SX1278 module on an 8-pin adapter board (labelled "SX1278 LoRa 433MHz v4.0")
+- 433 MHz antenna with IPEX / u.FL connector, or a u.FL-to-SMA pigtail for an SMA antenna
+- One short wire for DIO2, a soldering iron, and a multimeter with a continuity beeper
+
+The SX1278 is known as a LoRa chip, but it also supports plain OOK, the modulation used by Telldus, Nexa, and Proove devices. ESPHome's [SX127x component](https://esphome.io/components/sx127x/) runs it in continuous OOK mode. In that mode the chip outputs demodulated RX data on **DIO2** and expects TX data on the same pin.
+
+### Solder a wire to DIO2
+
+The adapter board breaks out DIO0 on its header but **not DIO2**, so you need one wire from the Ra-02 module itself.
+
+Hold the module with the IPEX antenna connector at the top. The castellated pads on the antenna side are numbered from the top:
+
+| Pad | Ra-02 signal |
+| --- | --- |
+| 1 | ANT |
+| 2 | GND |
+| 3 | 3.3V |
+| 4 | RESET |
+| 5 | DIO0 |
+| 6 | DIO1 |
+| **7** | **DIO2** (second pad from the bottom) |
+| 8 | DIO3 |
+
+On the adapter board each pad is soldered down with a small tinned joint. Solder the wire to joint 7, not to the header.
+
+Verify the numbering before soldering. Set the multimeter to continuity mode and check that:
+
+- pad 4 beeps against **RST** on the adapter header
+- pad 5 beeps against **DIO0** on the adapter header
+
+If both match, pad 7 is DIO2. Tin the wire, hold it to the existing joint, and heat briefly. Make sure it does not bridge to pad 6 or 8.
+
+### Wiring
+
+| Adapter header | ESP32 DevKit V1 | Function |
+| --- | --- | --- |
+| 3V3 | 3V3 | 3.3 V power supply. **Do not use VIN (5 V).** |
+| GND | GND | Common ground |
+| SCK | GPIO18 | SPI clock |
+| MISO | GPIO19 | SPI data from SX1278 to ESP32 |
+| MOSI | GPIO23 | SPI data from ESP32 to SX1278 |
+| NSS | GPIO5 | SPI chip select |
+| RST | GPIO27 | Radio reset |
+| DIO0 | Not connected | Not used in continuous mode |
+| DIO2 (soldered wire, pad 7) | GPIO32 | RX and TX pulses |
+
+Use a GPIO that can output for DIO2. GPIO34–39 on the classic ESP32 are input-only and cannot transmit. Connect the antenna before powering the module.
+
+The DevKit V1 is wide enough to cover most holes on a standard breadboard. Make sure there is a free hole next to each pin you use, or connect with female jumper wires directly on the pins.
+
+### How RX and TX share DIO2
+
+`remote_receiver` and `remote_transmitter` both use GPIO32 (`allow_other_uses: true`), configured as open drain with pull-up. The radio normally listens (`rx_start: true`). For each transmission the configuration:
+
+1. puts the SX1278 in standby and drives DIO2 low,
+2. switches the SX1278 to TX and sends the pulses,
+3. returns to standby, releases DIO2, and switches back to RX.
+
+Each switch waits until the radio is free before it transmits (`wait_until` on `tx_active`), so a scene or automation that switches several devices sends the commands one after another instead of on top of each other. `restore_mode: DISABLED` keeps the node from transmitting anything at boot.
+
+### Status entities
+
+The SX1278 configuration exposes these entities on the device page in Home Assistant:
+
+| Entity | Shows |
+| --- | --- |
+| RF Status | `RX`, `TX`, or `Error` |
+| TX Active | On while transmitting, held for 1 s |
+| RX Activity | Pulses for each decoded signal (Nexa, rc_switch, FT007TH). Noise is ignored. |
+| RX Last Code | Last decoded remote code, for example `RC 1 · 0xF54650` |
+| TX Last Command | Name and state of the last switch command |
+| TX Time | Duration of the last transmission in ms |
+| TX Commands / RX Frames | Counters since boot. RX Frames counts all received frames, including noise, and requires the FT007TH package. |
+| TX Power | Configured transmit power |
+| Online, WiFi Signal, Uptime, IP Address, ESPHome Version | Node health |
 
 ## Installation
 
-1. Copy [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) to your ESPHome configuration directory. The configuration is based on a setup running ESPHome 2026.11.3.
+1. Copy the configuration for your hardware ([cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) or [sx1278-rx-tx.yaml](sx1278-rx-tx.yaml)) to your ESPHome configuration directory. The configurations are based on setups running ESPHome 2026.11.3 (CC1101) and 2026.12.1 (SX1278).
 2. Fill in the values below in your local `secrets.yaml`. Reuse any existing Wi-Fi entries. Generate your own API key with `openssl rand -base64 32`.
-3. Install the configuration in ESPHome Device Builder. Open **Logs** for the `cc1101-rx-tx` node.
+3. Install the configuration in ESPHome Device Builder. The first install needs USB. Open **Logs** for the node.
 
 ```yaml
 wifi_ssid: "YOUR_WIFI_SSID"
 wifi_password: "YOUR_WIFI_PASSWORD"
+
+# Option A: CC1101
 cc1101_api_key: "YOUR_GENERATED_BASE64_KEY"
 cc1101_fallback_password: "YOUR_FALLBACK_AP_PASSWORD"
+
+# Option B: SX1278
+sx1278_api_key: "YOUR_GENERATED_BASE64_KEY"
+sx1278_fallback_password: "YOUR_FALLBACK_AP_PASSWORD"
 ```
 
 ## Capture your own codes
 
 1. Press **On** for one device in the Telldus app or on the remote. Wait a few seconds, then press **Off**.
-2. Save the complete log sequence for both presses. A Pronto frame can span multiple lines. `Received RCSwitch Raw` helps you identify repeated codes.
+2. Save the complete log sequence for both presses. On the SX1278, enable `- raw` under `dump:` while capturing. A Pronto frame can span multiple lines. `Received RCSwitch Raw` helps you identify repeated codes.
 3. Find the raw pulses in microseconds for each command. Positive values are active pulses. Negative values are gaps. Convert the hexadecimal Pronto values to signed pulse durations.
 4. Fill in both lists in the example below, add it to your local YAML, and reinstall. Test **On** and **Off** on the physical outlet. With `optimistic: true`, Home Assistant displays the last commanded state.
 
@@ -71,16 +179,39 @@ switch:
 
 The repeat settings are examples. Adjust them to match how your transmitter repeats its commands. Keep your raw codes, network credentials, and capture logs local.
 
+On the SX1278, use the commented example switch in [sx1278-rx-tx.yaml](sx1278-rx-tx.yaml). It adds the queueing step and the label shown in **TX Last Command**.
+
+Raw codes describe the radio signal itself, as pulse and gap durations in microseconds. They do not depend on the radio chip, so codes captured with a CC1101 work unchanged on an SX1278 and the other way around.
+
+## Range and transmit power
+
+Most generic 433 MHz devices in Europe are limited to 10 mW (about +10 dBm) effective radiated power. Both configurations transmit at 10 dBm.
+
+- **Antenna first.** A straight 433 MHz antenna, mounted vertically and high, improves both TX and RX more than extra power. A quarter-wave wire is about 17 cm. If your antenna has gain (dBi), lower the transmit power by the same amount.
+- **Placement.** Keep the radio module a few centimetres from the ESP32's Wi-Fi antenna and away from metal enclosures.
+- **Repeats.** Increase `repeat: times:` only for a device that is hard to reach. Each repeat keeps the radio busy longer.
+- **SX1278 receiver sensitivity.** `rx_floor` sets the OOK threshold floor. Lower it in steps from -80 to -85 and -90 dBm. If **RX Frames** climbs quickly while nothing transmits, go back one step.
+- **CC1101 receiver.** Keep `rx_attenuation` at 0 dB. A narrower `filter_bandwidth` can improve sensitivity slightly, but check that all remotes and sensors are still received.
+
+
 ## Temperature and humidity with Telldus FT007TH
 
-The [FT007TH package](telldus-ft007th-4-givare.yaml) supports up to four Telldus FT007TH sensors (item 313160) on 433.92 MHz. Each slot exposes a temperature and a humidity sensor in Home Assistant. The package uses the existing `remote_receiver:` on GPIO4 and checks each packet's CRC.
+The [FT007TH package](telldus-ft007th-4-givare.yaml) supports up to four Telldus FT007TH sensors (item 313160) on 433.92 MHz. Each slot exposes a temperature and a humidity sensor in Home Assistant. The package uses the existing `remote_receiver:` and checks each packet's CRC.
+
+| Hardware | Package |
+| --- | --- |
+| Option A: CC1101 | [telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) |
+| Option B: SX1278 | [telldus-ft007th-4-givare-sx1278.yaml](telldus-ft007th-4-givare-sx1278.yaml). Same decoder, plus the RX Frames counter and RX Activity indicator. |
+
+Keep `on_raw:` out of the main SX1278 configuration. The package provides it.
 
 1. Place the package file next to the main configuration.
 2. Add the package at the top level of the main configuration. If `packages:` already exists, add the entry under it.
 
    ```yaml
    packages:
-     telldus_ft007th: !include telldus-ft007th-4-givare.yaml
+     telldus_ft007th: !include telldus-ft007th-4-givare.yaml          # CC1101
+     # telldus_ft007th: !include telldus-ft007th-4-givare-sx1278.yaml # SX1278
    ```
 
 3. Install the configuration and open the ESPHome logs. Wait for a transmission from each sensor and look for the `telldus_ft007th` log tag. The log shows the ID, temperature, and humidity before you assign an ID to a slot.
@@ -92,7 +223,9 @@ The [FT007TH package](telldus-ft007th-4-givare.yaml) supports up to four Telldus
 | File | Purpose |
 | --- | --- |
 | [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) | ESPHome configuration for the ESP32-S3 and CC1101 |
-| [telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) | Optional ESPHome package for four temperature and humidity sensors |
+| [sx1278-rx-tx.yaml](sx1278-rx-tx.yaml) | ESPHome configuration for the ESP32 and SX1278 (Ra-02) |
+| [telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) | Optional ESPHome package for four temperature and humidity sensors (CC1101) |
+| [telldus-ft007th-4-givare-sx1278.yaml](telldus-ft007th-4-givare-sx1278.yaml) | Optional ESPHome package for four temperature and humidity sensors (SX1278) |
 | [home-assistant/dashboards/telldus-433mhz.yaml](home-assistant/dashboards/telldus-433mhz.yaml) | Five-view Sections dashboard, including the solar schedule editor |
 | [home-assistant/packages/telldus_solar_schedule.yaml](home-assistant/packages/telldus_solar_schedule.yaml) | Home Assistant package with one automation, a parallel delay script, and per-device schedule helpers |
 
@@ -138,5 +271,6 @@ Choose a schedule mode for each device and edit its on and off times when using 
 ## Documentation
 
 - [CC1101 in ESPHome](https://esphome.io/components/cc1101/)
+- [SX127x in ESPHome](https://esphome.io/components/sx127x/)
 - [Remote Receiver in ESPHome](https://esphome.io/components/remote_receiver/)
 - [Remote Transmitter in ESPHome](https://esphome.io/components/remote_transmitter/)
