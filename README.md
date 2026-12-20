@@ -6,13 +6,13 @@ Two hardware options are documented. Both send and receive the same 433 MHz sign
 
 | | Option A: CC1101 | Option B: SX1278 (Ra-02) |
 | --- | --- | --- |
-| Configuration | [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) | [sx1278.yaml](sx1278.yaml) |
+| Configuration | [cc1101.yaml](cc1101.yaml) | [sx1278.yaml](sx1278.yaml) |
 | Controller | ESP32-S3 | ESP32 DevKit V1 (classic ESP32) |
 | Radio | CC1101, for example Ebyte E07-M1101D-SMA | Ai-Thinker Ra-02 (SX1278) on an 8-pin adapter board |
 | RX and TX data pins | Separate (GDO2 for RX, GDO0 for TX) | Shared (DIO2 for both) |
 | Soldering | None | One wire to the DIO2 pad on the Ra-02 |
 | Antenna connector | SMA (module dependent) | IPEX / u.FL |
-| Status entities | Basic | RF status, valid RX frames, time since last reception per sensor, and TX statistics per switch |
+| Status entities | Valid RX packets, time since last reception per sensor, and TX statistics per switch | RF status, valid RX frames, time since last reception per sensor, and TX statistics per switch |
 | Strengths | Simple wiring, widely used for 433 MHz projects | Shielded, factory-tuned module with good receiver selectivity |
 
 Both radios transmit at 10 dBm in these configurations. A good 433 MHz antenna improves range more than extra transmit power. See [Range and transmit power](#range-and-transmit-power).
@@ -116,7 +116,7 @@ Each switch waits until the radio is free before it transmits (`wait_until` on `
 
 ### Status entities
 
-The SX1278 configuration exposes the entities below on the device page in Home Assistant. The YAML uses Swedish display names for some entities.
+Both configurations expose diagnostics for valid FT007TH packets and completed switch transmissions on the device page in Home Assistant. The SX1278 configuration also exposes radio and node status. The YAML uses Swedish display names for some entities.
 
 | Entity | Shows |
 | --- | --- |
@@ -135,7 +135,7 @@ The SX1278 configuration exposes the entities below on the device page in Home A
 
 ## Installation
 
-1. For CC1101, copy [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml). For SX1278, copy [sx1278.yaml](sx1278.yaml), [sx1278-4-givare-sx-diagnostik.yaml](sx1278-4-givare-sx-diagnostik.yaml), and [rf_diagnostik.yaml](rf_diagnostik.yaml) into the same ESPHome configuration directory. The main SX1278 file already includes both packages. The configurations are based on setups running ESPHome 2026.11.3 (CC1101) and 2026.12.1 (SX1278).
+1. For CC1101, copy [cc1101.yaml](cc1101.yaml) and [cc1101-ft007th-4-givare.yaml](cc1101-ft007th-4-givare.yaml). For SX1278, copy [sx1278.yaml](sx1278.yaml) and [sx1278-4-givare-sx-diagnostik.yaml](sx1278-4-givare-sx-diagnostik.yaml). Place [rf_diagnostik.yaml](rf_diagnostik.yaml) in the same ESPHome configuration directory. Both main files already include their sensor package and the shared diagnostics package.
 2. Fill in the values below in your local `secrets.yaml`. Reuse any existing Wi-Fi entries. Generate your own API key with `openssl rand -base64 32`.
 3. Install the configuration in ESPHome Device Builder. The first install needs USB. Open **Logs** for the node.
 
@@ -182,7 +182,7 @@ switch:
 
 The repeat settings are examples. Adjust them to match how your transmitter repeats its commands. Keep your raw codes, network credentials, and capture logs local.
 
-On the SX1278, start with the commented switch examples in [sx1278.yaml](sx1278.yaml). Enable the top-level `switch:` key and the examples you want to use after adding your own pulses. For per-switch TX statistics, keep the same device name in `tx_label` and in the `devices` list in the diagnostics package, at the index for the corresponding sensors. Keep the `PÅ` and `AV` suffixes on the two command labels.
+Start with the commented switch examples in [cc1101.yaml](cc1101.yaml) or [sx1278.yaml](sx1278.yaml). Enable the top-level `switch:` key and the examples you want to use after adding your own pulses. For per-switch TX statistics, keep the same device name in the command label and in the `devices` list in the diagnostics package, at the index for the corresponding sensors. Keep the `PÅ` and `AV` suffixes on the two command labels.
 
 Raw codes describe the radio signal itself, as pulse and gap durations in microseconds. They do not depend on the radio chip, so codes captured with a CC1101 work unchanged on an SX1278 and the other way around.
 
@@ -199,23 +199,16 @@ Most generic 433 MHz devices in Europe are limited to 10 mW (about +10 dBm) effe
 
 ## Temperature and humidity with Telldus FT007TH
 
-The [FT007TH package](telldus-ft007th-4-givare.yaml) supports up to four Telldus FT007TH sensors (item 313160) on 433.92 MHz. Each slot exposes a temperature and a humidity sensor in Home Assistant. The package uses the existing `remote_receiver:` and checks each packet's CRC.
+The [FT007TH package](cc1101-ft007th-4-givare.yaml) supports up to four Telldus FT007TH sensors (item 313160) on 433.92 MHz. Each slot exposes a temperature and a humidity sensor in Home Assistant. The package uses the existing `remote_receiver:` and checks each packet's CRC.
 
 | Hardware | Package |
 | --- | --- |
-| Option A: CC1101 | [telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) |
+| Option A: CC1101 | [cc1101-ft007th-4-givare.yaml](cc1101-ft007th-4-givare.yaml), included by default |
 | Option B: SX1278 | [sx1278-4-givare-sx-diagnostik.yaml](sx1278-4-givare-sx-diagnostik.yaml), included by default |
 
-For CC1101, place the optional package next to the main configuration and add it under the top-level `packages:` key.
+Both main configurations already include the corresponding sensor package. Keep `on_raw:` in that package. After installing, check the `telldus_ft007th` log tag to identify each sensor by its ID and measured values.
 
-```yaml
-packages:
-  telldus_ft007th: !include telldus-ft007th-4-givare.yaml
-```
-
-For SX1278, keep `on_raw:` in the sensor package. It counts incoming frames and passes each valid FT007TH frame to the diagnostics package. After installing, check the `telldus_ft007th` log tag to identify each sensor by its ID and measured values.
-
-Set your own sensor IDs in the package for your radio. For CC1101, use `ft007th_sensor_id_1` through `ft007th_sensor_id_4`. For SX1278, the included keys are `ft007th_sensor_id`, `ft007th_sensor_id_135`, `ft007th_sensor_id_231`, and `ft007th_sensor_id_247`. The suffixes identify slots in YAML. Change the values to match your sensors. A value of `256` disables the slot. Use a different DIP-switch channel on each physical sensor.
+Both packages use `ft007th_sensor_id`, `ft007th_sensor_id_135`, `ft007th_sensor_id_231`, and `ft007th_sensor_id_247`. The suffixes identify slots in YAML. Change the values to match your own sensors. A value of `256` disables the slot. Use a different DIP-switch channel on each physical sensor.
 
 Use the temperature offset for the same slot if you need to adjust its reading. To correct a reading that is 0.7 °C too high, use `-0.7` and reinstall.
 
@@ -224,9 +217,9 @@ Use the temperature offset for the same slot if you need to adjust its reading. 
 
 | File | Purpose |
 | --- | --- |
-| [cc1101-rx-tx.yaml](cc1101-rx-tx.yaml) | ESPHome configuration for the ESP32-S3 and CC1101 |
+| [cc1101.yaml](cc1101.yaml) | ESPHome configuration for the ESP32-S3 and CC1101 |
 | [sx1278.yaml](sx1278.yaml) | ESPHome configuration for the ESP32 and SX1278 (Ra-02) |
-| [telldus-ft007th-4-givare.yaml](telldus-ft007th-4-givare.yaml) | Optional ESPHome package for four temperature and humidity sensors (CC1101) |
+| [cc1101-ft007th-4-givare.yaml](cc1101-ft007th-4-givare.yaml) | FT007TH decoder included by the CC1101 configuration |
 | [sx1278-4-givare-sx-diagnostik.yaml](sx1278-4-givare-sx-diagnostik.yaml) | FT007TH decoder included by the SX1278 configuration |
 | [rf_diagnostik.yaml](rf_diagnostik.yaml) | Valid FT007TH packet count, time since last reception per sensor, and per-switch TX diagnostics |
 | [home-assistant/dashboards/telldus-433mhz.yaml](home-assistant/dashboards/telldus-433mhz.yaml) | Five-view Sections dashboard, including the solar schedule editor |
