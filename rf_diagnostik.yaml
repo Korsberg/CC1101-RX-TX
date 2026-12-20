@@ -1,0 +1,476 @@
+# Gemensam diagnostik för Telldus med SX127x eller CC1101.
+# Anslut TX-start och TX-slut i befintliga callbacks, efter respektive radioåtgärd.
+# Giltiga FT007TH-paket registreras av givarpaketet efter CRC-kontroll.
+globals:
+- id: telldus_diag_rx_valid_count
+  type: uint32_t
+  restore_value: false
+  initial_value: '0'
+- id: telldus_diag_rx_at
+  type: std::array<uint64_t, 4>
+  restore_value: false
+  initial_value: 'std::array<uint64_t, 4>{}'
+- id: telldus_diag_tx_slot
+  type: int
+  restore_value: false
+  initial_value: '-1'
+- id: telldus_diag_tx_at
+  type: uint32_t
+  restore_value: false
+  initial_value: '0'
+- id: telldus_diag_tx_counts
+  type: std::array<uint32_t, 16>
+  restore_value: false
+  initial_value: 'std::array<uint32_t, 16>{}'
+script:
+- id: telldus_diag_rx_valid
+  mode: single
+  parameters:
+    sensor_code: int
+  then:
+  - lambda: |-
+      ++id(telldus_diag_rx_valid_count);
+      const int32_t known_ids[] = {${ft007th_sensor_id}, ${ft007th_sensor_id_135}, ${ft007th_sensor_id_231}, ${ft007th_sensor_id_247}};
+      for (size_t slot = 0; slot < sizeof(known_ids) / sizeof(known_ids[0]); ++slot) {
+        if (sensor_code != known_ids[slot]) continue;
+
+        id(telldus_diag_rx_at)[slot] = millis_64() + 1;
+        esphome::sensor::Sensor *const age[] = {id(telldus_diag_rx_age_1), id(telldus_diag_rx_age_2), id(telldus_diag_rx_age_3), id(telldus_diag_rx_age_4)};
+        age[slot]->publish_state(0);
+        break;
+      }
+- id: telldus_diag_tx_begin
+  mode: single
+  parameters:
+    label: string
+  then:
+  - lambda: |-
+      // Bind the label to this transmission before another switch can change it.
+      id(telldus_diag_tx_slot) = -1;
+      const auto separator = label.rfind(' ');
+      if (separator == std::string::npos) return;
+      const auto command = label.substr(separator + 1);
+      if (command != "PÅ" && command != "AV") return;
+
+      const char *const devices[] = {
+        "Lampa Hallen",
+        "Kontors lampa",
+        "Utelampa Framsida",
+        "Utelampa Sovrum",
+        "Utelampa Vardagsrum",
+        "Utelampa Mellan",
+        "Vardagsrum Lampa",
+        "Nexa 1",
+        "Uttag 1",
+        "433 MHz Telldus ny 3",
+        "433 MHz Telldus ny 4",
+        "3-Lampa Källare",
+        "433 MHz Telldus ny 6",
+        "Nexa 2",
+        "Uttag 2",
+        "Utomhus Uttag"
+      };
+      for (size_t slot = 0; slot < sizeof(devices) / sizeof(devices[0]); ++slot) {
+        if (label.compare(0, separator, devices[slot]) != 0) continue;
+
+        id(telldus_diag_tx_slot) = static_cast<int>(slot);
+        id(telldus_diag_tx_at) = millis();
+        break;
+      }
+- id: telldus_diag_tx_done
+  mode: single
+  then:
+  - lambda: |-
+      const int slot = id(telldus_diag_tx_slot);
+      id(telldus_diag_tx_slot) = -1;
+      if (slot < 0 || slot >= static_cast<int>(id(telldus_diag_tx_counts).size())) return;
+
+      const uint32_t elapsed = millis() - id(telldus_diag_tx_at);
+      esphome::sensor::Sensor *const counts[] = {
+        id(telldus_diag_tx_count_1),
+        id(telldus_diag_tx_count_2),
+        id(telldus_diag_tx_count_3),
+        id(telldus_diag_tx_count_4),
+        id(telldus_diag_tx_count_5),
+        id(telldus_diag_tx_count_6),
+        id(telldus_diag_tx_count_7),
+        id(telldus_diag_tx_count_8),
+        id(telldus_diag_tx_count_9),
+        id(telldus_diag_tx_count_10),
+        id(telldus_diag_tx_count_11),
+        id(telldus_diag_tx_count_12),
+        id(telldus_diag_tx_count_13),
+        id(telldus_diag_tx_count_14),
+        id(telldus_diag_tx_count_15),
+        id(telldus_diag_tx_count_16)
+      };
+      esphome::sensor::Sensor *const durations[] = {
+        id(telldus_diag_tx_ms_1),
+        id(telldus_diag_tx_ms_2),
+        id(telldus_diag_tx_ms_3),
+        id(telldus_diag_tx_ms_4),
+        id(telldus_diag_tx_ms_5),
+        id(telldus_diag_tx_ms_6),
+        id(telldus_diag_tx_ms_7),
+        id(telldus_diag_tx_ms_8),
+        id(telldus_diag_tx_ms_9),
+        id(telldus_diag_tx_ms_10),
+        id(telldus_diag_tx_ms_11),
+        id(telldus_diag_tx_ms_12),
+        id(telldus_diag_tx_ms_13),
+        id(telldus_diag_tx_ms_14),
+        id(telldus_diag_tx_ms_15),
+        id(telldus_diag_tx_ms_16)
+      };
+      counts[slot]->publish_state(++id(telldus_diag_tx_counts)[slot]);
+      durations[slot]->publish_state(elapsed);
+sensor:
+- platform: template
+  name: RX giltiga FT007TH-paket
+  id: telldus_diag_rx_valid_total
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:check-network-outline
+  state_class: total_increasing
+  update_interval: 15s
+  lambda: return id(telldus_diag_rx_valid_count);
+- platform: template
+  name: RX givare ${ft007th_sensor_id} senast mottaget
+  id: telldus_diag_rx_age_1
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:clock-outline
+  device_class: duration
+  unit_of_measurement: s
+  update_interval: 15s
+  lambda: |-
+    const uint64_t stamp = id(telldus_diag_rx_at)[0];
+    if (stamp == 0) return NAN;
+    return (millis_64() - (stamp - 1)) / 1000.0f;
+- platform: template
+  name: RX givare ${ft007th_sensor_id_135} senast mottaget
+  id: telldus_diag_rx_age_2
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:clock-outline
+  device_class: duration
+  unit_of_measurement: s
+  update_interval: 15s
+  lambda: |-
+    const uint64_t stamp = id(telldus_diag_rx_at)[1];
+    if (stamp == 0) return NAN;
+    return (millis_64() - (stamp - 1)) / 1000.0f;
+- platform: template
+  name: RX givare ${ft007th_sensor_id_231} senast mottaget
+  id: telldus_diag_rx_age_3
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:clock-outline
+  device_class: duration
+  unit_of_measurement: s
+  update_interval: 15s
+  lambda: |-
+    const uint64_t stamp = id(telldus_diag_rx_at)[2];
+    if (stamp == 0) return NAN;
+    return (millis_64() - (stamp - 1)) / 1000.0f;
+- platform: template
+  name: RX givare ${ft007th_sensor_id_247} senast mottaget
+  id: telldus_diag_rx_age_4
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:clock-outline
+  device_class: duration
+  unit_of_measurement: s
+  update_interval: 15s
+  lambda: |-
+    const uint64_t stamp = id(telldus_diag_rx_at)[3];
+    if (stamp == 0) return NAN;
+    return (millis_64() - (stamp - 1)) / 1000.0f;
+- platform: template
+  name: Lampa Hallen TX slutförda
+  id: telldus_diag_tx_count_1
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[0];
+- platform: template
+  name: Lampa Hallen TX senaste tid
+  id: telldus_diag_tx_ms_1
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Kontors lampa TX slutförda
+  id: telldus_diag_tx_count_2
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[1];
+- platform: template
+  name: Kontors lampa TX senaste tid
+  id: telldus_diag_tx_ms_2
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Utelampa Framsida TX slutförda
+  id: telldus_diag_tx_count_3
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[2];
+- platform: template
+  name: Utelampa Framsida TX senaste tid
+  id: telldus_diag_tx_ms_3
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Utelampa Sovrum TX slutförda
+  id: telldus_diag_tx_count_4
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[3];
+- platform: template
+  name: Utelampa Sovrum TX senaste tid
+  id: telldus_diag_tx_ms_4
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Utelampa Vardagsrum TX slutförda
+  id: telldus_diag_tx_count_5
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[4];
+- platform: template
+  name: Utelampa Vardagsrum TX senaste tid
+  id: telldus_diag_tx_ms_5
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Utelampa Mellan TX slutförda
+  id: telldus_diag_tx_count_6
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[5];
+- platform: template
+  name: Utelampa Mellan TX senaste tid
+  id: telldus_diag_tx_ms_6
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Vardagsrum Lampa TX slutförda
+  id: telldus_diag_tx_count_7
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[6];
+- platform: template
+  name: Vardagsrum Lampa TX senaste tid
+  id: telldus_diag_tx_ms_7
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Nexa 1 TX slutförda
+  id: telldus_diag_tx_count_8
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[7];
+- platform: template
+  name: Nexa 1 TX senaste tid
+  id: telldus_diag_tx_ms_8
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Uttag 1 TX slutförda
+  id: telldus_diag_tx_count_9
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[8];
+- platform: template
+  name: Uttag 1 TX senaste tid
+  id: telldus_diag_tx_ms_9
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: 433 MHz Telldus ny 3 TX slutförda
+  id: telldus_diag_tx_count_10
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[9];
+- platform: template
+  name: 433 MHz Telldus ny 3 TX senaste tid
+  id: telldus_diag_tx_ms_10
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: 433 MHz Telldus ny 4 TX slutförda
+  id: telldus_diag_tx_count_11
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[10];
+- platform: template
+  name: 433 MHz Telldus ny 4 TX senaste tid
+  id: telldus_diag_tx_ms_11
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: 3-Lampa Källare TX slutförda
+  id: telldus_diag_tx_count_12
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[11];
+- platform: template
+  name: 3-Lampa Källare TX senaste tid
+  id: telldus_diag_tx_ms_12
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: 433 MHz Telldus ny 6 TX slutförda
+  id: telldus_diag_tx_count_13
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[12];
+- platform: template
+  name: 433 MHz Telldus ny 6 TX senaste tid
+  id: telldus_diag_tx_ms_13
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Nexa 2 TX slutförda
+  id: telldus_diag_tx_count_14
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[13];
+- platform: template
+  name: Nexa 2 TX senaste tid
+  id: telldus_diag_tx_ms_14
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Uttag 2 TX slutförda
+  id: telldus_diag_tx_count_15
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[14];
+- platform: template
+  name: Uttag 2 TX senaste tid
+  id: telldus_diag_tx_ms_15
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never
+- platform: template
+  name: Utomhus Uttag TX slutförda
+  id: telldus_diag_tx_count_16
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:counter
+  state_class: total_increasing
+  update_interval: 60s
+  lambda: return id(telldus_diag_tx_counts)[15];
+- platform: template
+  name: Utomhus Uttag TX senaste tid
+  id: telldus_diag_tx_ms_16
+  entity_category: diagnostic
+  accuracy_decimals: 0
+  icon: mdi:timer-outline
+  device_class: duration
+  unit_of_measurement: ms
+  update_interval: never

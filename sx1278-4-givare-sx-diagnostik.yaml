@@ -1,32 +1,31 @@
-# SX1278 variant. Add under packages: telldus_ft007th: !include telldus-ft007th-4-givare-sx1278.yaml
-# Same decoder as telldus-ft007th-4-givare.yaml, plus the RX counter and the RX activity
-# indicator used by sx1278-rx-tx.yaml. Keep on_raw here only, not in the main configuration.
+# FT007TH decoder for SX1278, included by sx1278.yaml.
+# Reports CRC-valid frames to rf_diagnostik.yaml. Keep on_raw in this package.
+# Set the four ID values to your own sensor IDs. 256 disables a slot.
 substitutions:
-  # Set your own sensor IDs (0–255). Use 256 to leave a slot inactive.
-  ft007th_sensor_id_1: "256"
-  ft007th_sensor_id_2: "256"
-  ft007th_temperature_offset_2: "0.0"
-  ft007th_sensor_id_3: "256"
-  ft007th_temperature_offset_3: "0.0"
-  ft007th_sensor_id_4: "256"
-  ft007th_temperature_offset_4: "0.0"
-  ft007th_temperature_offset_1: "0.0"  # Temperature offset in °C
+  ft007th_sensor_id: "256"
+  ft007th_sensor_id_135: "256"
+  ft007th_temperature_offset_135: "0.0"
+  ft007th_sensor_id_231: "256"
+  ft007th_temperature_offset_231: "0.0"
+  ft007th_sensor_id_247: "256"
+  ft007th_temperature_offset_247: "0.0"
+  ft007th_temperature_offset: "0.0"  # Korrigering i °C
 
 sensor:
   - platform: template
-    name: "Telldus Sensor 1 Temperature"
-    id: ft007th_temperature_1
+    name: "Telldus 199 Temperatur"
+    id: ft007th_temperature
     device_class: temperature
     state_class: measurement
     unit_of_measurement: "°C"
     accuracy_decimals: 1
     update_interval: never
     filters:
-      - offset: ${ft007th_temperature_offset_1}
+      - offset: ${ft007th_temperature_offset}
 
   - platform: template
-    name: "Telldus Sensor 1 Humidity"
-    id: ft007th_humidity_1
+    name: "Telldus 199 Luftfuktighet"
+    id: ft007th_humidity
     device_class: humidity
     state_class: measurement
     unit_of_measurement: "%"
@@ -34,19 +33,19 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "Telldus Sensor 2 Temperature"
-    id: ft007th_temperature_2
+    name: "Telldus 135 Temperatur"
+    id: ft007th_temperature_135
     device_class: temperature
     state_class: measurement
     unit_of_measurement: "°C"
     accuracy_decimals: 1
     update_interval: never
     filters:
-      - offset: ${ft007th_temperature_offset_2}
+      - offset: ${ft007th_temperature_offset_135}
 
   - platform: template
-    name: "Telldus Sensor 2 Humidity"
-    id: ft007th_humidity_2
+    name: "Telldus 135 Luftfuktighet"
+    id: ft007th_humidity_135
     device_class: humidity
     state_class: measurement
     unit_of_measurement: "%"
@@ -54,19 +53,19 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "Telldus Sensor 3 Temperature"
-    id: ft007th_temperature_3
+    name: "Telldus 231 Temperatur"
+    id: ft007th_temperature_231
     device_class: temperature
     state_class: measurement
     unit_of_measurement: "°C"
     accuracy_decimals: 1
     update_interval: never
     filters:
-      - offset: ${ft007th_temperature_offset_3}
+      - offset: ${ft007th_temperature_offset_231}
 
   - platform: template
-    name: "Telldus Sensor 3 Humidity"
-    id: ft007th_humidity_3
+    name: "Telldus 231 Luftfuktighet"
+    id: ft007th_humidity_231
     device_class: humidity
     state_class: measurement
     unit_of_measurement: "%"
@@ -74,38 +73,37 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "Telldus Sensor 4 Temperature"
-    id: ft007th_temperature_4
+    name: "Telldus 247 Temperatur"
+    id: ft007th_temperature_247
     device_class: temperature
     state_class: measurement
     unit_of_measurement: "°C"
     accuracy_decimals: 1
     update_interval: never
     filters:
-      - offset: ${ft007th_temperature_offset_4}
+      - offset: ${ft007th_temperature_offset_247}
 
   - platform: template
-    name: "Telldus Sensor 4 Humidity"
-    id: ft007th_humidity_4
+    name: "Telldus 247 Luftfuktighet"
+    id: ft007th_humidity_247
     device_class: humidity
     state_class: measurement
     unit_of_measurement: "%"
     accuracy_decimals: 0
     update_interval: never
 
-# Merges with remote_receiver in the main configuration, which sets pin and dump.
+# Slås ihop med remote_receiver i huvudfilen, där pin och dump anges.
 remote_receiver:
   on_raw:
     then:
-      # Counts every received frame, including noise.
       - lambda: |-
           id(rx_total)++;
       - lambda: |-
-          // Eight sync bits followed by five bytes. The final gap is optional.
+          // Åtta bitar för synk, följt av fem byte. Slutpausen får saknas.
           constexpr size_t bit_count = 48;
-          // A short noise pulse may precede the sync bits. If the receiver started
-          // in the middle of a gap, the frame begins with a negative value and the
-          // pulses sit on odd indexes.
+          // En kort störpuls kan komma före synken.
+          // Ramen kan också börja med en paus (negativt värde) om mottagaren
+          // var mitt i en lucka när den startade, då ligger pulserna på udda index.
           size_t start = 0;
           if (x.size() >= 97 && x[0] > 0 && x[0] < 300) start = 2;
           else if (!x.empty() && x[0] < 0) start = 1;
@@ -138,6 +136,7 @@ remote_receiver:
           if (crc != bytes[5] || bytes[4] > 100) return;
 
           const unsigned sensor_id = ((bytes[1] & 0x0f) << 4) | (bytes[2] >> 4);
+          id(telldus_diag_rx_valid)->execute(sensor_id);
           const unsigned raw_temperature = ((bytes[2] & 0x0f) << 8) | bytes[3];
           const float temperature = (raw_temperature & 0x07ff) *
                                     ((raw_temperature & 0x0800) ? -0.1f : 0.1f);
@@ -148,16 +147,16 @@ remote_receiver:
           id(rx_activity).publish_state(true);
           id(rx_activity).publish_state(false);
 
-          if (sensor_id == ${ft007th_sensor_id_1}) {
-            id(ft007th_temperature_1).publish_state(temperature);
-            id(ft007th_humidity_1).publish_state(humidity);
-          } else if (sensor_id == ${ft007th_sensor_id_2}) {
-            id(ft007th_temperature_2).publish_state(temperature);
-            id(ft007th_humidity_2).publish_state(humidity);
-          } else if (sensor_id == ${ft007th_sensor_id_3}) {
-            id(ft007th_temperature_3).publish_state(temperature);
-            id(ft007th_humidity_3).publish_state(humidity);
-          } else if (sensor_id == ${ft007th_sensor_id_4}) {
-            id(ft007th_temperature_4).publish_state(temperature);
-            id(ft007th_humidity_4).publish_state(humidity);
+          if (sensor_id == ${ft007th_sensor_id}) {
+            id(ft007th_temperature).publish_state(temperature);
+            id(ft007th_humidity).publish_state(humidity);
+          } else if (sensor_id == ${ft007th_sensor_id_135}) {
+            id(ft007th_temperature_135).publish_state(temperature);
+            id(ft007th_humidity_135).publish_state(humidity);
+          } else if (sensor_id == ${ft007th_sensor_id_231}) {
+            id(ft007th_temperature_231).publish_state(temperature);
+            id(ft007th_humidity_231).publish_state(humidity);
+          } else if (sensor_id == ${ft007th_sensor_id_247}) {
+            id(ft007th_temperature_247).publish_state(temperature);
+            id(ft007th_humidity_247).publish_state(humidity);
           }
