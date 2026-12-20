@@ -2,8 +2,8 @@
 # Definition: definitions/boards/generic-esp32s3/manifest.yaml
 
 esphome:
-  name: telldus
-  friendly_name: Telldus
+  name: cc1101
+  friendly_name: CC1101
 
 esp32:
   variant: esp32s3

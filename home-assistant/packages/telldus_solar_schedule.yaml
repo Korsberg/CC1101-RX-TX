@@ -1,230 +1,230 @@
 input_boolean:
-  telldus_solar_outdoor_front:
-    name: Solar schedule · Front outdoor light
-  telldus_solar_outdoor_side:
-    name: Solar schedule · Side outdoor light
-  telldus_solar_outdoor_bedroom:
-    name: Solar schedule · Bedroom outdoor light
-  telldus_solar_outdoor_living_room:
-    name: Solar schedule · Living room outdoor light
-  telldus_solar_office:
-    name: Solar schedule · Office light
-  telldus_solar_hall:
-    name: Solar schedule · Hall light
-  telldus_solar_living_room:
-    name: Solar schedule · Living room light
-  telldus_solar_basement:
-    name: Solar schedule · Basement light
-  telldus_solar_nexa_1:
-    name: Solar schedule · Nexa 1
-  telldus_solar_nexa_2:
-    name: Solar schedule · Nexa 2
-  telldus_solar_outdoor_outlet:
-    name: Solar schedule · Outdoor outlet
-  telldus_solar_outlet_1:
-    name: Solar schedule · Outlet 1
-  telldus_solar_outlet_2:
-    name: Solar schedule · Outlet 2
+  cc1101_sol_ute_framsida:
+    name: Solschema · Utelampa Framsida
+  cc1101_sol_ute_mellan:
+    name: Solschema · Utelampa Mellan
+  cc1101_sol_ute_sovrum:
+    name: Solschema · Utelampa Sovrum
+  cc1101_sol_ute_vardagsrum:
+    name: Solschema · Utelampa Vardagsrum
+  cc1101_sol_kontor:
+    name: Solschema · Kontorslampa
+  cc1101_sol_hallen:
+    name: Solschema · Lampa Hallen
+  cc1101_sol_vardagsrum:
+    name: Solschema · Vardagsrum Lampa
+  cc1101_sol_kallare:
+    name: Solschema · Lampa Källare
+  cc1101_sol_nexa_1:
+    name: Solschema · Nexa 1
+  cc1101_sol_nexa_2:
+    name: Solschema · Nexa 2
+  cc1101_sol_utomhus_uttag:
+    name: Solschema · Utomhus Uttag
+  cc1101_sol_uttag_1:
+    name: Solschema · Uttag 1
+  cc1101_sol_uttag_2:
+    name: Solschema · Uttag 2
 input_select:
-  telldus_solar_outdoor_front_mode:
-    name: Front outdoor light · Schedule mode
+  cc1101_sol_ute_framsida_lage:
+    name: Utelampa Framsida · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_outdoor_side_mode:
-    name: Side outdoor light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_ute_mellan_lage:
+    name: Utelampa Mellan · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_outdoor_bedroom_mode:
-    name: Bedroom outdoor light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_ute_sovrum_lage:
+    name: Utelampa Sovrum · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_outdoor_living_room_mode:
-    name: Living room outdoor light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_ute_vardagsrum_lage:
+    name: Utelampa Vardagsrum · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_office_mode:
-    name: Office light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_kontor_lage:
+    name: Kontorslampa · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_hall_mode:
-    name: Hall light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_hallen_lage:
+    name: Lampa Hallen · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_living_room_mode:
-    name: Living room light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_vardagsrum_lage:
+    name: Vardagsrum Lampa · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_basement_mode:
-    name: Basement light · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_kallare_lage:
+    name: Lampa Källare · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_nexa_1_mode:
-    name: Nexa 1 · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_nexa_1_lage:
+    name: Nexa 1 · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_nexa_2_mode:
-    name: Nexa 2 · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_nexa_2_lage:
+    name: Nexa 2 · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_outdoor_outlet_mode:
-    name: Outdoor outlet · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_utomhus_uttag_lage:
+    name: Utomhus Uttag · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_outlet_1_mode:
-    name: Outlet 1 · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_uttag_1_lage:
+    name: Uttag 1 · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
-  telldus_solar_outlet_2_mode:
-    name: Outlet 2 · Schedule mode
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_uttag_2_lage:
+    name: Uttag 2 · Schemaläge
     options:
-    - Follow the sun
-    - Sunset + fixed off time
-    - Fixed times
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
 input_datetime:
-  telldus_solar_outdoor_front_on:
-    name: Front outdoor light · On time
+  cc1101_sol_ute_framsida_tand:
+    name: Utelampa Framsida · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_front_off:
-    name: Front outdoor light · Off time
+  cc1101_sol_ute_framsida_slack:
+    name: Utelampa Framsida · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_side_on:
-    name: Side outdoor light · On time
+  cc1101_sol_ute_mellan_tand:
+    name: Utelampa Mellan · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_side_off:
-    name: Side outdoor light · Off time
+  cc1101_sol_ute_mellan_slack:
+    name: Utelampa Mellan · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_bedroom_on:
-    name: Bedroom outdoor light · On time
+  cc1101_sol_ute_sovrum_tand:
+    name: Utelampa Sovrum · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_bedroom_off:
-    name: Bedroom outdoor light · Off time
+  cc1101_sol_ute_sovrum_slack:
+    name: Utelampa Sovrum · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_living_room_on:
-    name: Living room outdoor light · On time
+  cc1101_sol_ute_vardagsrum_tand:
+    name: Utelampa Vardagsrum · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_living_room_off:
-    name: Living room outdoor light · Off time
+  cc1101_sol_ute_vardagsrum_slack:
+    name: Utelampa Vardagsrum · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_office_on:
-    name: Office light · On time
+  cc1101_sol_kontor_tand:
+    name: Kontorslampa · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_office_off:
-    name: Office light · Off time
+  cc1101_sol_kontor_slack:
+    name: Kontorslampa · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_hall_on:
-    name: Hall light · On time
+  cc1101_sol_hallen_tand:
+    name: Lampa Hallen · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_hall_off:
-    name: Hall light · Off time
+  cc1101_sol_hallen_slack:
+    name: Lampa Hallen · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_living_room_on:
-    name: Living room light · On time
+  cc1101_sol_vardagsrum_tand:
+    name: Vardagsrum Lampa · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_living_room_off:
-    name: Living room light · Off time
+  cc1101_sol_vardagsrum_slack:
+    name: Vardagsrum Lampa · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_basement_on:
-    name: Basement light · On time
+  cc1101_sol_kallare_tand:
+    name: Lampa Källare · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_basement_off:
-    name: Basement light · Off time
+  cc1101_sol_kallare_slack:
+    name: Lampa Källare · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_nexa_1_on:
-    name: Nexa 1 · On time
+  cc1101_sol_nexa_1_tand:
+    name: Nexa 1 · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_nexa_1_off:
-    name: Nexa 1 · Off time
+  cc1101_sol_nexa_1_slack:
+    name: Nexa 1 · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_nexa_2_on:
-    name: Nexa 2 · On time
+  cc1101_sol_nexa_2_tand:
+    name: Nexa 2 · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_nexa_2_off:
-    name: Nexa 2 · Off time
+  cc1101_sol_nexa_2_slack:
+    name: Nexa 2 · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_outlet_on:
-    name: Outdoor outlet · On time
+  cc1101_sol_utomhus_uttag_tand:
+    name: Utomhus Uttag · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outdoor_outlet_off:
-    name: Outdoor outlet · Off time
+  cc1101_sol_utomhus_uttag_slack:
+    name: Utomhus Uttag · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_outlet_1_on:
-    name: Outlet 1 · On time
+  cc1101_sol_uttag_1_tand:
+    name: Uttag 1 · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outlet_1_off:
-    name: Outlet 1 · Off time
+  cc1101_sol_uttag_1_slack:
+    name: Uttag 1 · Släcktid
     has_date: false
     has_time: true
-  telldus_solar_outlet_2_on:
-    name: Outlet 2 · On time
+  cc1101_sol_uttag_2_tand:
+    name: Uttag 2 · Tändtid
     has_date: false
     has_time: true
-  telldus_solar_outlet_2_off:
-    name: Outlet 2 · Off time
+  cc1101_sol_uttag_2_slack:
+    name: Uttag 2 · Släcktid
     has_date: false
     has_time: true
 script:
-  telldus_solar_delay:
-    alias: Telldus · individual solar delay
+  cc1101_solschema_slump:
+    alias: Telldus · individuell solfördröjning
     mode: parallel
     max: 26
     sequence:
     - delay:
         seconds: '{{ range(0, 301) | random }}'
     - condition: template
-      value_template: '{{ is_state(schedule_enabled, ''on'') and is_state(schedule_mode, expected_mode) }}'
-    - action: homeassistant.{{ command }}
+      value_template: '{{ is_state(val, ''on'') and is_state(lage, forvantat_lage) }}'
+    - action: homeassistant.{{ kommando }}
       target:
-        entity_id: '{{ device }}'
+        entity_id: '{{ enhet }}'
 automation:
-- id: telldus_solar_schedule
-  alias: Telldus · dashboard-controlled solar schedule
+- id: cc1101_solschema_dashboardstyrt
+  alias: Telldus · dashboardstyrt solschema
   mode: single
   triggers:
   - trigger: sun
@@ -234,183 +234,183 @@ automation:
     event: sunrise
     id: sunrise
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_front_on
-    id: telldus_solar_outdoor_front_on
+    at: input_datetime.cc1101_sol_ute_framsida_tand
+    id: cc1101_sol_ute_framsida_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_front_off
-    id: telldus_solar_outdoor_front_off
+    at: input_datetime.cc1101_sol_ute_framsida_slack
+    id: cc1101_sol_ute_framsida_slack
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_side_on
-    id: telldus_solar_outdoor_side_on
+    at: input_datetime.cc1101_sol_ute_mellan_tand
+    id: cc1101_sol_ute_mellan_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_side_off
-    id: telldus_solar_outdoor_side_off
+    at: input_datetime.cc1101_sol_ute_mellan_slack
+    id: cc1101_sol_ute_mellan_slack
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_bedroom_on
-    id: telldus_solar_outdoor_bedroom_on
+    at: input_datetime.cc1101_sol_ute_sovrum_tand
+    id: cc1101_sol_ute_sovrum_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_bedroom_off
-    id: telldus_solar_outdoor_bedroom_off
+    at: input_datetime.cc1101_sol_ute_sovrum_slack
+    id: cc1101_sol_ute_sovrum_slack
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_living_room_on
-    id: telldus_solar_outdoor_living_room_on
+    at: input_datetime.cc1101_sol_ute_vardagsrum_tand
+    id: cc1101_sol_ute_vardagsrum_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_living_room_off
-    id: telldus_solar_outdoor_living_room_off
+    at: input_datetime.cc1101_sol_ute_vardagsrum_slack
+    id: cc1101_sol_ute_vardagsrum_slack
   - trigger: time
-    at: input_datetime.telldus_solar_office_on
-    id: telldus_solar_office_on
+    at: input_datetime.cc1101_sol_kontor_tand
+    id: cc1101_sol_kontor_tand
   - trigger: time
-    at: input_datetime.telldus_solar_office_off
-    id: telldus_solar_office_off
+    at: input_datetime.cc1101_sol_kontor_slack
+    id: cc1101_sol_kontor_slack
   - trigger: time
-    at: input_datetime.telldus_solar_hall_on
-    id: telldus_solar_hall_on
+    at: input_datetime.cc1101_sol_hallen_tand
+    id: cc1101_sol_hallen_tand
   - trigger: time
-    at: input_datetime.telldus_solar_hall_off
-    id: telldus_solar_hall_off
+    at: input_datetime.cc1101_sol_hallen_slack
+    id: cc1101_sol_hallen_slack
   - trigger: time
-    at: input_datetime.telldus_solar_living_room_on
-    id: telldus_solar_living_room_on
+    at: input_datetime.cc1101_sol_vardagsrum_tand
+    id: cc1101_sol_vardagsrum_tand
   - trigger: time
-    at: input_datetime.telldus_solar_living_room_off
-    id: telldus_solar_living_room_off
+    at: input_datetime.cc1101_sol_vardagsrum_slack
+    id: cc1101_sol_vardagsrum_slack
   - trigger: time
-    at: input_datetime.telldus_solar_basement_on
-    id: telldus_solar_basement_on
+    at: input_datetime.cc1101_sol_kallare_tand
+    id: cc1101_sol_kallare_tand
   - trigger: time
-    at: input_datetime.telldus_solar_basement_off
-    id: telldus_solar_basement_off
+    at: input_datetime.cc1101_sol_kallare_slack
+    id: cc1101_sol_kallare_slack
   - trigger: time
-    at: input_datetime.telldus_solar_nexa_1_on
-    id: telldus_solar_nexa_1_on
+    at: input_datetime.cc1101_sol_nexa_1_tand
+    id: cc1101_sol_nexa_1_tand
   - trigger: time
-    at: input_datetime.telldus_solar_nexa_1_off
-    id: telldus_solar_nexa_1_off
+    at: input_datetime.cc1101_sol_nexa_1_slack
+    id: cc1101_sol_nexa_1_slack
   - trigger: time
-    at: input_datetime.telldus_solar_nexa_2_on
-    id: telldus_solar_nexa_2_on
+    at: input_datetime.cc1101_sol_nexa_2_tand
+    id: cc1101_sol_nexa_2_tand
   - trigger: time
-    at: input_datetime.telldus_solar_nexa_2_off
-    id: telldus_solar_nexa_2_off
+    at: input_datetime.cc1101_sol_nexa_2_slack
+    id: cc1101_sol_nexa_2_slack
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_outlet_on
-    id: telldus_solar_outdoor_outlet_on
+    at: input_datetime.cc1101_sol_utomhus_uttag_tand
+    id: cc1101_sol_utomhus_uttag_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outdoor_outlet_off
-    id: telldus_solar_outdoor_outlet_off
+    at: input_datetime.cc1101_sol_utomhus_uttag_slack
+    id: cc1101_sol_utomhus_uttag_slack
   - trigger: time
-    at: input_datetime.telldus_solar_outlet_1_on
-    id: telldus_solar_outlet_1_on
+    at: input_datetime.cc1101_sol_uttag_1_tand
+    id: cc1101_sol_uttag_1_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outlet_1_off
-    id: telldus_solar_outlet_1_off
+    at: input_datetime.cc1101_sol_uttag_1_slack
+    id: cc1101_sol_uttag_1_slack
   - trigger: time
-    at: input_datetime.telldus_solar_outlet_2_on
-    id: telldus_solar_outlet_2_on
+    at: input_datetime.cc1101_sol_uttag_2_tand
+    id: cc1101_sol_uttag_2_tand
   - trigger: time
-    at: input_datetime.telldus_solar_outlet_2_off
-    id: telldus_solar_outlet_2_off
+    at: input_datetime.cc1101_sol_uttag_2_slack
+    id: cc1101_sol_uttag_2_slack
   actions:
   - variables:
-      event_id: '{{ trigger.id if trigger is defined else '''' }}'
+      handelse: '{{ trigger.id if trigger is defined else '''' }}'
   - repeat:
       for_each:
-      - schedule_enabled: input_boolean.telldus_solar_outdoor_front
-        device: switch.example_outdoor_front
-        schedule_mode: input_select.telldus_solar_outdoor_front_mode
-        on_id: telldus_solar_outdoor_front_on
-        off_id: telldus_solar_outdoor_front_off
-      - schedule_enabled: input_boolean.telldus_solar_outdoor_side
-        device: switch.example_outdoor_side
-        schedule_mode: input_select.telldus_solar_outdoor_side_mode
-        on_id: telldus_solar_outdoor_side_on
-        off_id: telldus_solar_outdoor_side_off
-      - schedule_enabled: input_boolean.telldus_solar_outdoor_bedroom
-        device: switch.example_outdoor_bedroom
-        schedule_mode: input_select.telldus_solar_outdoor_bedroom_mode
-        on_id: telldus_solar_outdoor_bedroom_on
-        off_id: telldus_solar_outdoor_bedroom_off
-      - schedule_enabled: input_boolean.telldus_solar_outdoor_living_room
-        device: switch.example_outdoor_living_room
-        schedule_mode: input_select.telldus_solar_outdoor_living_room_mode
-        on_id: telldus_solar_outdoor_living_room_on
-        off_id: telldus_solar_outdoor_living_room_off
-      - schedule_enabled: input_boolean.telldus_solar_office
-        device: switch.example_office
-        schedule_mode: input_select.telldus_solar_office_mode
-        on_id: telldus_solar_office_on
-        off_id: telldus_solar_office_off
-      - schedule_enabled: input_boolean.telldus_solar_hall
-        device: switch.example_hall
-        schedule_mode: input_select.telldus_solar_hall_mode
-        on_id: telldus_solar_hall_on
-        off_id: telldus_solar_hall_off
-      - schedule_enabled: input_boolean.telldus_solar_living_room
-        device: switch.example_living_room
-        schedule_mode: input_select.telldus_solar_living_room_mode
-        on_id: telldus_solar_living_room_on
-        off_id: telldus_solar_living_room_off
-      - schedule_enabled: input_boolean.telldus_solar_basement
-        device: switch.example_basement
-        schedule_mode: input_select.telldus_solar_basement_mode
-        on_id: telldus_solar_basement_on
-        off_id: telldus_solar_basement_off
-      - schedule_enabled: input_boolean.telldus_solar_nexa_1
-        device: switch.example_nexa_1
-        schedule_mode: input_select.telldus_solar_nexa_1_mode
-        on_id: telldus_solar_nexa_1_on
-        off_id: telldus_solar_nexa_1_off
-      - schedule_enabled: input_boolean.telldus_solar_nexa_2
-        device: switch.example_nexa_2
-        schedule_mode: input_select.telldus_solar_nexa_2_mode
-        on_id: telldus_solar_nexa_2_on
-        off_id: telldus_solar_nexa_2_off
-      - schedule_enabled: input_boolean.telldus_solar_outdoor_outlet
-        device: switch.example_outdoor_outlet
-        schedule_mode: input_select.telldus_solar_outdoor_outlet_mode
-        on_id: telldus_solar_outdoor_outlet_on
-        off_id: telldus_solar_outdoor_outlet_off
-      - schedule_enabled: input_boolean.telldus_solar_outlet_1
-        device: switch.example_outlet_1
-        schedule_mode: input_select.telldus_solar_outlet_1_mode
-        on_id: telldus_solar_outlet_1_on
-        off_id: telldus_solar_outlet_1_off
-      - schedule_enabled: input_boolean.telldus_solar_outlet_2
-        device: switch.example_outlet_2
-        schedule_mode: input_select.telldus_solar_outlet_2_mode
-        on_id: telldus_solar_outlet_2_on
-        off_id: telldus_solar_outlet_2_off
+      - val: input_boolean.cc1101_sol_ute_framsida
+        enhet: switch.example_outdoor_front
+        lage: input_select.cc1101_sol_ute_framsida_lage
+        tand_id: cc1101_sol_ute_framsida_tand
+        slack_id: cc1101_sol_ute_framsida_slack
+      - val: input_boolean.cc1101_sol_ute_mellan
+        enhet: switch.example_outdoor_side
+        lage: input_select.cc1101_sol_ute_mellan_lage
+        tand_id: cc1101_sol_ute_mellan_tand
+        slack_id: cc1101_sol_ute_mellan_slack
+      - val: input_boolean.cc1101_sol_ute_sovrum
+        enhet: switch.example_outdoor_bedroom
+        lage: input_select.cc1101_sol_ute_sovrum_lage
+        tand_id: cc1101_sol_ute_sovrum_tand
+        slack_id: cc1101_sol_ute_sovrum_slack
+      - val: input_boolean.cc1101_sol_ute_vardagsrum
+        enhet: switch.example_outdoor_living_room
+        lage: input_select.cc1101_sol_ute_vardagsrum_lage
+        tand_id: cc1101_sol_ute_vardagsrum_tand
+        slack_id: cc1101_sol_ute_vardagsrum_slack
+      - val: input_boolean.cc1101_sol_kontor
+        enhet: switch.example_office
+        lage: input_select.cc1101_sol_kontor_lage
+        tand_id: cc1101_sol_kontor_tand
+        slack_id: cc1101_sol_kontor_slack
+      - val: input_boolean.cc1101_sol_hallen
+        enhet: switch.example_hall
+        lage: input_select.cc1101_sol_hallen_lage
+        tand_id: cc1101_sol_hallen_tand
+        slack_id: cc1101_sol_hallen_slack
+      - val: input_boolean.cc1101_sol_vardagsrum
+        enhet: switch.example_living_room
+        lage: input_select.cc1101_sol_vardagsrum_lage
+        tand_id: cc1101_sol_vardagsrum_tand
+        slack_id: cc1101_sol_vardagsrum_slack
+      - val: input_boolean.cc1101_sol_kallare
+        enhet: switch.example_basement
+        lage: input_select.cc1101_sol_kallare_lage
+        tand_id: cc1101_sol_kallare_tand
+        slack_id: cc1101_sol_kallare_slack
+      - val: input_boolean.cc1101_sol_nexa_1
+        enhet: switch.example_nexa_1
+        lage: input_select.cc1101_sol_nexa_1_lage
+        tand_id: cc1101_sol_nexa_1_tand
+        slack_id: cc1101_sol_nexa_1_slack
+      - val: input_boolean.cc1101_sol_nexa_2
+        enhet: switch.example_nexa_2
+        lage: input_select.cc1101_sol_nexa_2_lage
+        tand_id: cc1101_sol_nexa_2_tand
+        slack_id: cc1101_sol_nexa_2_slack
+      - val: input_boolean.cc1101_sol_utomhus_uttag
+        enhet: switch.example_outdoor_outlet
+        lage: input_select.cc1101_sol_utomhus_uttag_lage
+        tand_id: cc1101_sol_utomhus_uttag_tand
+        slack_id: cc1101_sol_utomhus_uttag_slack
+      - val: input_boolean.cc1101_sol_uttag_1
+        enhet: switch.example_outlet_1
+        lage: input_select.cc1101_sol_uttag_1_lage
+        tand_id: cc1101_sol_uttag_1_tand
+        slack_id: cc1101_sol_uttag_1_slack
+      - val: input_boolean.cc1101_sol_uttag_2
+        enhet: switch.example_outlet_2
+        lage: input_select.cc1101_sol_uttag_2_lage
+        tand_id: cc1101_sol_uttag_2_tand
+        slack_id: cc1101_sol_uttag_2_slack
       sequence:
       - variables:
-          selected_mode: '{{ states(repeat.item.schedule_mode) }}'
-          command: '{{ ''turn_on'' if event_id in [''sunset'', repeat.item.on_id] else ''turn_off'' }}'
+          valt_lage: '{{ states(repeat.item.lage) }}'
+          kommando: '{{ ''turn_on'' if handelse in [''sunset'', repeat.item.tand_id] else ''turn_off'' }}'
       - if:
         - condition: template
           value_template: |-
-            {{ is_state(repeat.item.schedule_enabled, 'on') and (
-              (event_id == 'sunset' and selected_mode in ['Follow the sun', 'Sunset + fixed off time']) or
-              (event_id == 'sunrise' and selected_mode == 'Follow the sun') or
-              (event_id == repeat.item.on_id and selected_mode == 'Fixed times') or
-              (event_id == repeat.item.off_id and selected_mode in ['Sunset + fixed off time', 'Fixed times'])
+            {{ is_state(repeat.item.val, 'on') and (
+              (handelse == 'sunset' and valt_lage in ['Följ solen', 'Solnedgång + egen släcktid']) or
+              (handelse == 'sunrise' and valt_lage == 'Följ solen') or
+              (handelse == repeat.item.tand_id and valt_lage == 'Egna tider') or
+              (handelse == repeat.item.slack_id and valt_lage in ['Solnedgång + egen släcktid', 'Egna tider'])
             ) }}
         then:
         - choose:
           - conditions:
             - condition: template
-              value_template: '{{ event_id in [''sunset'', ''sunrise''] }}'
+              value_template: '{{ handelse in [''sunset'', ''sunrise''] }}'
             sequence:
             - action: script.turn_on
               target:
-                entity_id: script.telldus_solar_delay
+                entity_id: script.cc1101_solschema_slump
               data:
                 variables:
-                  schedule_enabled: '{{ repeat.item.schedule_enabled }}'
-                  schedule_mode: '{{ repeat.item.schedule_mode }}'
-                  expected_mode: '{{ selected_mode }}'
-                  device: '{{ repeat.item.device }}'
-                  command: '{{ command }}'
+                  val: '{{ repeat.item.val }}'
+                  lage: '{{ repeat.item.lage }}'
+                  forvantat_lage: '{{ valt_lage }}'
+                  enhet: '{{ repeat.item.enhet }}'
+                  kommando: '{{ kommando }}'
           default:
-          - action: homeassistant.{{ command }}
+          - action: homeassistant.{{ kommando }}
             target:
-              entity_id: '{{ repeat.item.device }}'
+              entity_id: '{{ repeat.item.enhet }}'

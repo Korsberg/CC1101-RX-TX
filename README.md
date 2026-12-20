@@ -222,11 +222,11 @@ Use the temperature offset for the same slot if you need to adjust its reading. 
 | [cc1101-ft007th-4-givare.yaml](cc1101-ft007th-4-givare.yaml) | FT007TH decoder included by the CC1101 configuration |
 | [sx1278-4-givare-sx-diagnostik.yaml](sx1278-4-givare-sx-diagnostik.yaml) | FT007TH decoder included by the SX1278 configuration |
 | [rf_diagnostik.yaml](rf_diagnostik.yaml) | Valid FT007TH packet count, time since last reception per sensor, and per-switch TX diagnostics |
-| [home-assistant/dashboards/telldus-433mhz.yaml](home-assistant/dashboards/telldus-433mhz.yaml) | Five-view Sections dashboard, including the solar schedule editor |
+| [home-assistant/dashboards/telldus-433mhz.yaml](home-assistant/dashboards/telldus-433mhz.yaml) | CC1101 Sections dashboard with RF diagnostics and the solar schedule editor |
 | [home-assistant/packages/telldus_solar_schedule.yaml](home-assistant/packages/telldus_solar_schedule.yaml) | Home Assistant package with one automation, a parallel delay script, and per-device schedule helpers |
 
-1. Set up ESPHome and your physical switches first. Replace the `switch.example_*` IDs with your own switch IDs in both Home Assistant files. Replace the example climate and motion entity IDs in the dashboard if you use those features. Each example RF test switch is optional. Remove its cards and references if you do not have a corresponding switch.
-2. Copy the package into your Home Assistant packages directory. If you already use `!include_dir_named` for packages, keep the underscore in `telldus_solar_schedule.yaml`. For an explicit include, the entry goes under `homeassistant: → packages:`.
+1. Set up ESPHome and your physical switches first. Replace the `switch.example_*` IDs with your own switch IDs in both Home Assistant files. Replace `switch.example_office` in the RF LAB diagnostics template as well. The card uses that switch to find the ESPHome device and its diagnostic sensors. Replace the example climate and motion entity IDs if you use those features.
+2. Copy the package into your Home Assistant packages directory. If you already use an earlier version of this example, replace the contents of the existing package. Earlier versions used `telldus_solar_*` helper IDs. The current example uses `cc1101_sol_*`, so check each device's selected mode and times after upgrading from the older IDs. If you already use `!include_dir_named` for packages, keep the underscore in `telldus_solar_schedule.yaml`. For an explicit include, the entry goes under `homeassistant: → packages:`.
 
    ```yaml
    homeassistant:
@@ -234,23 +234,23 @@ Use the temperature offset for the same slot if you need to adjust its reading. 
        telldus_solar_schedule: !include packages/telldus_solar_schedule.yaml
    ```
 
-3. Check Home Assistant's configuration and reload the YAML helpers, scripts, and automations, or restart Home Assistant. Install [Mushroom](https://github.com/piitaya/lovelace-mushroom) and paste the dashboard example into the dashboard's raw configuration editor.
+3. Check Home Assistant's configuration and reload the YAML helpers, scripts, and automations, or restart Home Assistant. The dashboard uses [Mushroom](https://github.com/piitaya/lovelace-mushroom), [Stack In Card](https://github.com/custom-cards/stack-in-card) for each device's schedule controls, and [Expander Card](https://github.com/Alia5/lovelace-expander-card) for the RF diagnostics. Paste the dashboard example into your existing dashboard's raw configuration editor.
 
 ### Scheduling lights and outlets
 
-On **Overview**, tap a device's chip to include it in the schedule or pause it. On **Solar schedule**, choose a mode for each device and set any clock times shown. Changing these settings takes effect at the next matching event.
+On **Översikt** (Overview), tap a device's chip to include it in the schedule or pause it. On **Solschema** (Solar schedule), each device has one card with a schedule toggle, a mode selector, and the time fields for the selected mode. Changing these settings takes effect at the next matching event.
 
 | Mode | Turns on | Turns off |
 | --- | --- | --- |
-| **Follow the sun** | Sunset + a random delay of 0–5 minutes | Sunrise + a new random delay of 0–5 minutes |
-| **Sunset + fixed off time** | Sunset + a random delay of 0–5 minutes | Your chosen off time |
-| **Fixed times** | Your chosen on time | Your chosen off time |
+| **Följ solen** (Follow the sun) | Sunset + a random delay of 0–5 minutes | Sunrise + a new random delay of 0–5 minutes |
+| **Solnedgång + egen släcktid** (Sunset + fixed off time) | Sunset + a random delay of 0–5 minutes | Your chosen off time |
+| **Egna tider** (Fixed times) | Your chosen on time | Your chosen off time |
 
 Each device draws its own delay for solar events. Fixed times use Home Assistant's local time. For example, set a porch light to **Sunset + fixed off time** and choose **23:00** to have it turn on around sunset and turn off at 11 p.m. Set the desired clock times before enabling a fixed-time schedule.
 
 ## Dashboard screenshots
 
-The screenshots show a running Home Assistant installation with Swedish labels.
+The screenshots show an earlier dashboard layout with Swedish labels.
 
 ### Overview
 
