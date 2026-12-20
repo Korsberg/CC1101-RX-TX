@@ -1,0 +1,417 @@
+input_boolean:
+  cc1101_sol_ute_framsida:
+    name: Solschema · Utelampa Framsida
+  cc1101_sol_ute_mellan:
+    name: Solschema · Utelampa Mellan
+  cc1101_sol_ute_sovrum:
+    name: Solschema · Utelampa Sovrum
+  cc1101_sol_ute_vardagsrum:
+    name: Solschema · Utelampa Vardagsrum
+  cc1101_sol_kontor:
+    name: Solschema · Kontorslampa
+  cc1101_sol_hallen:
+    name: Solschema · Lampa Hallen
+  cc1101_sol_vardagsrum:
+    name: Solschema · Vardagsrum Lampa
+  cc1101_sol_kallare:
+    name: Solschema · Lampa Källare
+  cc1101_sol_nexa_1:
+    name: Solschema · Nexa 1
+  cc1101_sol_nexa_2:
+    name: Solschema · Nexa 2
+  cc1101_sol_utomhus_uttag:
+    name: Solschema · Utomhus Uttag
+  cc1101_sol_uttag_1:
+    name: Solschema · Uttag 1
+  cc1101_sol_uttag_2:
+    name: Solschema · Uttag 2
+input_select:
+  cc1101_sol_ute_framsida_lage:
+    name: Utelampa Framsida · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_ute_mellan_lage:
+    name: Utelampa Mellan · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_ute_sovrum_lage:
+    name: Utelampa Sovrum · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_ute_vardagsrum_lage:
+    name: Utelampa Vardagsrum · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_kontor_lage:
+    name: Kontorslampa · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_hallen_lage:
+    name: Lampa Hallen · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_vardagsrum_lage:
+    name: Vardagsrum Lampa · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_kallare_lage:
+    name: Lampa Källare · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_nexa_1_lage:
+    name: Nexa 1 · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_nexa_2_lage:
+    name: Nexa 2 · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_utomhus_uttag_lage:
+    name: Utomhus Uttag · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_uttag_1_lage:
+    name: Uttag 1 · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+  cc1101_sol_uttag_2_lage:
+    name: Uttag 2 · Schemaläge
+    options:
+    - Följ solen
+    - Solnedgång + egen släcktid
+    - Egna tider
+input_datetime:
+  cc1101_sol_ute_framsida_tand:
+    name: Utelampa Framsida · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_framsida_slack:
+    name: Utelampa Framsida · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_mellan_tand:
+    name: Utelampa Mellan · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_mellan_slack:
+    name: Utelampa Mellan · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_sovrum_tand:
+    name: Utelampa Sovrum · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_sovrum_slack:
+    name: Utelampa Sovrum · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_vardagsrum_tand:
+    name: Utelampa Vardagsrum · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_ute_vardagsrum_slack:
+    name: Utelampa Vardagsrum · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_kontor_tand:
+    name: Kontorslampa · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_kontor_slack:
+    name: Kontorslampa · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_hallen_tand:
+    name: Lampa Hallen · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_hallen_slack:
+    name: Lampa Hallen · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_vardagsrum_tand:
+    name: Vardagsrum Lampa · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_vardagsrum_slack:
+    name: Vardagsrum Lampa · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_kallare_tand:
+    name: Lampa Källare · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_kallare_slack:
+    name: Lampa Källare · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_nexa_1_tand:
+    name: Nexa 1 · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_nexa_1_slack:
+    name: Nexa 1 · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_nexa_2_tand:
+    name: Nexa 2 · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_nexa_2_slack:
+    name: Nexa 2 · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_utomhus_uttag_tand:
+    name: Utomhus Uttag · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_utomhus_uttag_slack:
+    name: Utomhus Uttag · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_uttag_1_tand:
+    name: Uttag 1 · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_uttag_1_slack:
+    name: Uttag 1 · Släcktid
+    has_date: false
+    has_time: true
+  cc1101_sol_uttag_2_tand:
+    name: Uttag 2 · Tändtid
+    has_date: false
+    has_time: true
+  cc1101_sol_uttag_2_slack:
+    name: Uttag 2 · Släcktid
+    has_date: false
+    has_time: true
+script:
+  cc1101_solschema_slump:
+    alias: Telldus · individuell solfördröjning
+    mode: parallel
+    max: 26
+    sequence:
+    - delay:
+        seconds: '{{ range(0, 301) | random }}'
+    - condition: template
+      value_template: '{{ is_state(val, ''on'') and is_state(lage, forvantat_lage) }}'
+    - action: homeassistant.{{ kommando }}
+      target:
+        entity_id: '{{ enhet }}'
+automation:
+- id: cc1101_solschema_dashboardstyrt
+  alias: Telldus · dashboardstyrt solschema
+  mode: queued
+  max: 32
+  triggers:
+  - trigger: sun
+    event: sunset
+    id: sunset
+  - trigger: sun
+    event: sunrise
+    id: sunrise
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_framsida_tand
+    id: cc1101_sol_ute_framsida_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_framsida_slack
+    id: cc1101_sol_ute_framsida_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_mellan_tand
+    id: cc1101_sol_ute_mellan_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_mellan_slack
+    id: cc1101_sol_ute_mellan_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_sovrum_tand
+    id: cc1101_sol_ute_sovrum_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_sovrum_slack
+    id: cc1101_sol_ute_sovrum_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_vardagsrum_tand
+    id: cc1101_sol_ute_vardagsrum_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_ute_vardagsrum_slack
+    id: cc1101_sol_ute_vardagsrum_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_kontor_tand
+    id: cc1101_sol_kontor_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_kontor_slack
+    id: cc1101_sol_kontor_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_hallen_tand
+    id: cc1101_sol_hallen_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_hallen_slack
+    id: cc1101_sol_hallen_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_vardagsrum_tand
+    id: cc1101_sol_vardagsrum_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_vardagsrum_slack
+    id: cc1101_sol_vardagsrum_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_kallare_tand
+    id: cc1101_sol_kallare_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_kallare_slack
+    id: cc1101_sol_kallare_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_nexa_1_tand
+    id: cc1101_sol_nexa_1_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_nexa_1_slack
+    id: cc1101_sol_nexa_1_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_nexa_2_tand
+    id: cc1101_sol_nexa_2_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_nexa_2_slack
+    id: cc1101_sol_nexa_2_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_utomhus_uttag_tand
+    id: cc1101_sol_utomhus_uttag_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_utomhus_uttag_slack
+    id: cc1101_sol_utomhus_uttag_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_uttag_1_tand
+    id: cc1101_sol_uttag_1_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_uttag_1_slack
+    id: cc1101_sol_uttag_1_slack
+  - trigger: time
+    at: input_datetime.cc1101_sol_uttag_2_tand
+    id: cc1101_sol_uttag_2_tand
+  - trigger: time
+    at: input_datetime.cc1101_sol_uttag_2_slack
+    id: cc1101_sol_uttag_2_slack
+  actions:
+  - variables:
+      handelse: '{{ trigger.id if trigger is defined else '''' }}'
+  - repeat:
+      for_each:
+      - val: input_boolean.cc1101_sol_ute_framsida
+        enhet: switch.example_sx1278_outdoor_front
+        lage: input_select.cc1101_sol_ute_framsida_lage
+        tand_id: cc1101_sol_ute_framsida_tand
+        slack_id: cc1101_sol_ute_framsida_slack
+      - val: input_boolean.cc1101_sol_ute_mellan
+        enhet: switch.example_sx1278_outdoor_side
+        lage: input_select.cc1101_sol_ute_mellan_lage
+        tand_id: cc1101_sol_ute_mellan_tand
+        slack_id: cc1101_sol_ute_mellan_slack
+      - val: input_boolean.cc1101_sol_ute_sovrum
+        enhet: switch.example_sx1278_outdoor_bedroom
+        lage: input_select.cc1101_sol_ute_sovrum_lage
+        tand_id: cc1101_sol_ute_sovrum_tand
+        slack_id: cc1101_sol_ute_sovrum_slack
+      - val: input_boolean.cc1101_sol_ute_vardagsrum
+        enhet: switch.example_sx1278_outdoor_living_room
+        lage: input_select.cc1101_sol_ute_vardagsrum_lage
+        tand_id: cc1101_sol_ute_vardagsrum_tand
+        slack_id: cc1101_sol_ute_vardagsrum_slack
+      - val: input_boolean.cc1101_sol_kontor
+        enhet: switch.example_sx1278_office
+        lage: input_select.cc1101_sol_kontor_lage
+        tand_id: cc1101_sol_kontor_tand
+        slack_id: cc1101_sol_kontor_slack
+      - val: input_boolean.cc1101_sol_hallen
+        enhet: switch.example_sx1278_hall
+        lage: input_select.cc1101_sol_hallen_lage
+        tand_id: cc1101_sol_hallen_tand
+        slack_id: cc1101_sol_hallen_slack
+      - val: input_boolean.cc1101_sol_vardagsrum
+        enhet: switch.example_sx1278_living_room
+        lage: input_select.cc1101_sol_vardagsrum_lage
+        tand_id: cc1101_sol_vardagsrum_tand
+        slack_id: cc1101_sol_vardagsrum_slack
+      - val: input_boolean.cc1101_sol_kallare
+        enhet: switch.example_sx1278_basement
+        lage: input_select.cc1101_sol_kallare_lage
+        tand_id: cc1101_sol_kallare_tand
+        slack_id: cc1101_sol_kallare_slack
+      - val: input_boolean.cc1101_sol_nexa_1
+        enhet: switch.example_sx1278_nexa_1
+        lage: input_select.cc1101_sol_nexa_1_lage
+        tand_id: cc1101_sol_nexa_1_tand
+        slack_id: cc1101_sol_nexa_1_slack
+      - val: input_boolean.cc1101_sol_nexa_2
+        enhet: switch.example_sx1278_nexa_2
+        lage: input_select.cc1101_sol_nexa_2_lage
+        tand_id: cc1101_sol_nexa_2_tand
+        slack_id: cc1101_sol_nexa_2_slack
+      - val: input_boolean.cc1101_sol_utomhus_uttag
+        enhet: switch.example_sx1278_outdoor_outlet
+        lage: input_select.cc1101_sol_utomhus_uttag_lage
+        tand_id: cc1101_sol_utomhus_uttag_tand
+        slack_id: cc1101_sol_utomhus_uttag_slack
+      - val: input_boolean.cc1101_sol_uttag_1
+        enhet: switch.example_sx1278_outlet_1
+        lage: input_select.cc1101_sol_uttag_1_lage
+        tand_id: cc1101_sol_uttag_1_tand
+        slack_id: cc1101_sol_uttag_1_slack
+      - val: input_boolean.cc1101_sol_uttag_2
+        enhet: switch.example_sx1278_outlet_2
+        lage: input_select.cc1101_sol_uttag_2_lage
+        tand_id: cc1101_sol_uttag_2_tand
+        slack_id: cc1101_sol_uttag_2_slack
+      sequence:
+      - variables:
+          valt_lage: '{{ states(repeat.item.lage) }}'
+          kommando: '{{ ''turn_on'' if handelse in [''sunset'', repeat.item.tand_id] else ''turn_off'' }}'
+      - if:
+        - condition: template
+          value_template: |-
+            {{ is_state(repeat.item.val, 'on') and (
+              (handelse == 'sunset' and valt_lage in ['Följ solen', 'Solnedgång + egen släcktid']) or
+              (handelse == 'sunrise' and valt_lage == 'Följ solen') or
+              (handelse == repeat.item.tand_id and valt_lage == 'Egna tider') or
+              (handelse == repeat.item.slack_id and valt_lage in ['Solnedgång + egen släcktid', 'Egna tider'])
+            ) }}
+        then:
+        - choose:
+          - conditions:
+            - condition: template
+              value_template: '{{ handelse in [''sunset'', ''sunrise''] }}'
+            sequence:
+            - action: script.turn_on
+              target:
+                entity_id: script.cc1101_solschema_slump
+              data:
+                variables:
+                  val: '{{ repeat.item.val }}'
+                  lage: '{{ repeat.item.lage }}'
+                  forvantat_lage: '{{ valt_lage }}'
+                  enhet: '{{ repeat.item.enhet }}'
+                  kommando: '{{ kommando }}'
+          default:
+          - action: homeassistant.{{ kommando }}
+            target:
+              entity_id: '{{ repeat.item.enhet }}'

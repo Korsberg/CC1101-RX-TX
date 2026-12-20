@@ -223,15 +223,18 @@ Use the temperature offset for the same slot if you need to adjust its reading. 
 | [sx1278-4-givare-sx-diagnostik.yaml](sx1278-4-givare-sx-diagnostik.yaml) | FT007TH decoder included by the SX1278 configuration |
 | [rf_diagnostik.yaml](rf_diagnostik.yaml) | Valid FT007TH packet count, time since last reception per sensor, and per-switch TX diagnostics |
 | [home-assistant/dashboards/telldus-433mhz.yaml](home-assistant/dashboards/telldus-433mhz.yaml) | CC1101 Sections dashboard with RF diagnostics and the solar schedule editor |
-| [home-assistant/packages/telldus_solar_schedule.yaml](home-assistant/packages/telldus_solar_schedule.yaml) | Home Assistant package with one automation, a parallel delay script, and per-device schedule helpers |
+| [home-assistant/packages/telldus_solar_schedule.yaml](home-assistant/packages/telldus_solar_schedule.yaml) | Home Assistant solar-schedule package for CC1101 |
+| [home-assistant/dashboards/telldus-433mhz-sx1278.yaml](home-assistant/dashboards/telldus-433mhz-sx1278.yaml) | SX1278 dashboard with switch controls, climate readings, and RF diagnostics |
+| [home-assistant/packages/telldus_solar_schedule_sx1278.yaml](home-assistant/packages/telldus_solar_schedule_sx1278.yaml) | Home Assistant solar-schedule package for SX1278 |
 
-1. Set up ESPHome and your physical switches first. Replace the `switch.example_*` IDs with your own switch IDs in both Home Assistant files. Replace `switch.example_office` in the RF LAB diagnostics template as well. The card uses that switch to find the ESPHome device and its diagnostic sensors. Replace the example climate and motion entity IDs if you use those features.
-2. Copy the package into your Home Assistant packages directory. If you already use an earlier version of this example, replace the contents of the existing package. Earlier versions used `telldus_solar_*` helper IDs. The current example uses `cc1101_sol_*`, so check each device's selected mode and times after upgrading from the older IDs. If you already use `!include_dir_named` for packages, keep the underscore in `telldus_solar_schedule.yaml`. For an explicit include, the entry goes under `homeassistant: → packages:`.
+1. Set up ESPHome and your physical switches first. Replace the `switch.example_*` IDs with your own switch IDs in both Home Assistant files. Use the matching dashboard and schedule package for your radio. Replace `switch.example_office` (CC1101) or `switch.example_sx1278_office` (SX1278) in the RF LAB diagnostics template as well. The card uses that switch to find the ESPHome device and its diagnostic sensors. Replace the example climate and motion entity IDs if you use those features.
+2. Copy one schedule package into your Home Assistant packages directory. The two examples share helper, automation, and script IDs. To switch radios, replace the contents of the package already loaded by Home Assistant with the matching version to preserve the saved modes and times. If you already use an earlier version of this example, replace the contents of the existing package. Earlier versions used `telldus_solar_*` helper IDs. The current example uses `cc1101_sol_*`, so check each device's selected mode and times after upgrading from the older IDs. If you already use `!include_dir_named` for packages, keep the underscore in `telldus_solar_schedule.yaml`. For an explicit include, the entry goes under `homeassistant: → packages:`.
 
    ```yaml
    homeassistant:
      packages:
        telldus_solar_schedule: !include packages/telldus_solar_schedule.yaml
+       # For SX1278, use packages/telldus_solar_schedule_sx1278.yaml instead.
    ```
 
 3. Check Home Assistant's configuration and reload the YAML helpers, scripts, and automations, or restart Home Assistant. The dashboard uses [Mushroom](https://github.com/piitaya/lovelace-mushroom), [Stack In Card](https://github.com/custom-cards/stack-in-card) for each device's schedule controls, and [Expander Card](https://github.com/Alia5/lovelace-expander-card) for the RF diagnostics. Paste the dashboard example into your existing dashboard's raw configuration editor.

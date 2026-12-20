@@ -1,0 +1,2614 @@
+title: Telldus 433 MHz PRO · SX1278
+views:
+  - title: Översikt
+    path: telldus
+    icon: mdi:radio-tower
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Telldus 433 MHz PRO
+            subtitle: Styrning och klimat · SX1278 | Rörelse · CC1101
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: >-
+              RF-brytarna visar Home Assistants status. Om mottagaren saknar
+              återkoppling är detta inte en bekräftelse på att lampan eller
+              uttaget verkligen har ändrat läge.
+            grid_options:
+              columns: full
+              rows: auto
+          - type: markdown
+            content: >-
+              {% set ns=namespace(on=0,available=0) %}
+
+              {% for e in ['switch.example_sx1278_basement',
+              'switch.example_sx1278_office',
+              'switch.example_sx1278_hall',
+              'switch.example_sx1278_living_room',
+              'switch.example_sx1278_outdoor_front',
+              'switch.example_sx1278_outdoor_side',
+              'switch.example_sx1278_outdoor_bedroom',
+              'switch.example_sx1278_outdoor_living_room',
+              'switch.example_sx1278_outdoor_outlet',
+              'switch.example_sx1278_outlet_1', 'switch.example_sx1278_outlet_2',
+              'switch.example_sx1278_nexa_1',
+              'switch.example_sx1278_rf_test_1',
+              'switch.example_sx1278_rf_test_2',
+              'switch.example_sx1278_rf_test_3',
+              'switch.example_sx1278_nexa_2'] %}
+
+              {% if is_state(e,'on') %}{% set ns.on=ns.on+1 %}{% endif %}
+
+              {% if states(e) in ['on','off'] %}{% set
+              ns.available=ns.available+1 %}{% endif %}
+
+              {% endfor %}
+
+              ## {{ ns.on }} / 16 på
+
+              {{ ns.available }} av 16 brytare har giltig HA-status.
+
+
+              {% set ns=namespace(available=0) %}
+
+              {% for e in ['sensor.example_sx1278_sensor_1_temperature',
+              'sensor.example_sx1278_sensor_1_humidity',
+              'sensor.example_sx1278_sensor_2_temperature',
+              'sensor.example_sx1278_sensor_2_humidity',
+              'sensor.example_sx1278_sensor_3_temperature',
+              'sensor.example_sx1278_sensor_3_humidity',
+              'sensor.example_sx1278_sensor_4_temperature',
+              'sensor.example_sx1278_sensor_4_humidity'] %}
+
+              {% if is_number(states(e)) %}{% set ns.available=ns.available+1
+              %}{% endif %}
+
+              {% endfor %}
+
+              **Klimat:** {{ ns.available }} av 8 mätvärden tillgängliga.
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: binary_sensor.example_door_motion
+            primary: Rörelse vid dörren
+            secondary: >-
+              {% if is_state(entity,'on') %}Rörelse registrerad{% elif
+              is_state(entity,'off') %}Ingen aktiv rörelsesignal{% else %}Ingen
+              avläsning{% endif %}
+            icon: mdi:motion-sensor
+            color: >-
+              {% if is_state(entity,'on') %}orange{% elif is_state(entity,'off')
+              %}green{% else %}grey{% endif %}
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:mushroom-title-card
+                title: Med i solschemat
+              - type: custom:mushroom-chips-card
+                alignment: start
+                chips:
+                  - type: template
+                    entity: input_boolean.cc1101_sol_ute_framsida
+                    content: Ute Framsida
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_ute_framsida', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_ute_framsida', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_ute_framsida', 'on')
+                      else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_ute_mellan
+                    content: Ute Mellan
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_ute_mellan', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_ute_mellan', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_ute_mellan', 'on')
+                      else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_ute_sovrum
+                    content: Ute Sovrum
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_ute_sovrum', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_ute_sovrum', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_ute_sovrum', 'on')
+                      else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_ute_vardagsrum
+                    content: Ute Vardagsrum
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_ute_vardagsrum', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_ute_vardagsrum',
+                      'off') else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_ute_vardagsrum', 'on')
+                      else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_kontor
+                    content: Kontorslampa
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_kontor', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_kontor', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if is_state('input_boolean.cc1101_sol_kontor',
+                      'on') else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_hallen
+                    content: Hall
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_hallen', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_hallen', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if is_state('input_boolean.cc1101_sol_hallen',
+                      'on') else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_vardagsrum
+                    content: Vardagsrum
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_vardagsrum', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_vardagsrum', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_vardagsrum', 'on')
+                      else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_kallare
+                    content: Källare
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_kallare', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_kallare', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_kallare', 'on') else
+                      'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_nexa_1
+                    content: Nexa 1
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_nexa_1', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_nexa_1', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if is_state('input_boolean.cc1101_sol_nexa_1',
+                      'on') else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_nexa_2
+                    content: Nexa 2
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_nexa_2', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_nexa_2', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if is_state('input_boolean.cc1101_sol_nexa_2',
+                      'on') else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_utomhus_uttag
+                    content: Utomhusuttag
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_utomhus_uttag', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_utomhus_uttag', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_utomhus_uttag', 'on')
+                      else 'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_uttag_1
+                    content: Uttag 1
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_uttag_1', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_uttag_1', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_uttag_1', 'on') else
+                      'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+                  - type: template
+                    entity: input_boolean.cc1101_sol_uttag_2
+                    content: Uttag 2
+                    icon: >-
+                      {{ 'mdi:check-circle' if
+                      is_state('input_boolean.cc1101_sol_uttag_2', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('input_boolean.cc1101_sol_uttag_2', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('input_boolean.cc1101_sol_uttag_2', 'on') else
+                      'grey' }}
+                    tap_action:
+                      action: toggle
+                    hold_action:
+                      action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Klimatgivare
+            subtitle: Temperatur och luftfuktighet
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_1_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_1_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_1_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set
+              t=states('sensor.example_sx1278_sensor_1_temperature')|float(none)
+              %}{% set
+              h=states('sensor.example_sx1278_sensor_1_humidity')|float(none)
+              %}{{ (t|round(1)|string ~ ' °C') if t is not none else 'Temp
+              saknas' }} · {{ (h|round(0)|int|string ~ ' %') if h is not none
+              else 'RH saknas' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_2_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_2_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_2_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set
+              t=states('sensor.example_sx1278_sensor_2_temperature')|float(none)
+              %}{% set
+              h=states('sensor.example_sx1278_sensor_2_humidity')|float(none)
+              %}{{ (t|round(1)|string ~ ' °C') if t is not none else 'Temp
+              saknas' }} · {{ (h|round(0)|int|string ~ ' %') if h is not none
+              else 'RH saknas' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_3_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_3_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_3_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set
+              t=states('sensor.example_sx1278_sensor_3_temperature')|float(none)
+              %}{% set
+              h=states('sensor.example_sx1278_sensor_3_humidity')|float(none)
+              %}{{ (t|round(1)|string ~ ' °C') if t is not none else 'Temp
+              saknas' }} · {{ (h|round(0)|int|string ~ ' %') if h is not none
+              else 'RH saknas' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_4_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_4_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_4_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set
+              t=states('sensor.example_sx1278_sensor_4_temperature')|float(none)
+              %}{% set
+              h=states('sensor.example_sx1278_sensor_4_humidity')|float(none)
+              %}{{ (t|round(1)|string ~ ' °C') if t is not none else 'Temp
+              saknas' }} · {{ (h|round(0)|int|string ~ ' %') if h is not none
+              else 'RH saknas' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Innebelysning
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_basement
+            primary: Källare
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:lightbulb
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_office
+            primary: Kontor
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:desk-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_hall
+            primary: Hall
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:ceiling-light
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_living_room
+            primary: Vardagsrum
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:floor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Utebelysning
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_front
+            primary: Framsida
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_side
+            primary: Mellan
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_bedroom
+            primary: Sovrum
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_living_room
+            primary: Vardagsrum
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Vägguttag
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_outlet
+            primary: Utomhus
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outlet_1
+            primary: Uttag 1
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outlet_2
+            primary: Uttag 2
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_nexa_1
+            primary: Nexa 1
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_nexa_2
+            primary: Nexa 2
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+  - title: Klimat
+    path: klimat
+    icon: mdi:home-thermometer
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Givare 1
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_1_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_1_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_1_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(1)|string ~ '
+              °C') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_1_humidity
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_1_humidity','friendly_name')
+              or 'sensor.example_sx1278_sensor_1_humidity' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(0)|string ~ '
+              %') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:water-percent
+            color: '{% if has_value(entity) %}blue{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Givare 2
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_2_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_2_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_2_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(1)|string ~ '
+              °C') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_2_humidity
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_2_humidity','friendly_name')
+              or 'sensor.example_sx1278_sensor_2_humidity' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(0)|string ~ '
+              %') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:water-percent
+            color: '{% if has_value(entity) %}blue{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Givare 3
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_3_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_3_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_3_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(1)|string ~ '
+              °C') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_3_humidity
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_3_humidity','friendly_name')
+              or 'sensor.example_sx1278_sensor_3_humidity' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(0)|string ~ '
+              %') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:water-percent
+            color: '{% if has_value(entity) %}blue{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Givare 4
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_4_temperature
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_4_temperature','friendly_name')
+              or 'sensor.example_sx1278_sensor_4_temperature' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(1)|string ~ '
+              °C') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:thermometer
+            color: '{% if has_value(entity) %}orange{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: sensor.example_sx1278_sensor_4_humidity
+            primary: >-
+              {% set
+              n=state_attr('sensor.example_sx1278_sensor_4_humidity','friendly_name')
+              or 'sensor.example_sx1278_sensor_4_humidity' %}{{ n |
+              replace('Telldus Telldus ', '') | replace('Telldus ', '') }}
+            secondary: >-
+              {% set v=states(entity)|float(none) %}{{ (v|round(0)|string ~ '
+              %') if v is not none else 'Ingen avläsning' }}
+            icon: mdi:water-percent
+            color: '{% if has_value(entity) %}blue{% else %}grey{% endif %}'
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Temperatur · 24 timmar
+            hours_to_show: 24
+            entities:
+              - sensor.example_sx1278_sensor_1_temperature
+              - sensor.example_sx1278_sensor_2_temperature
+              - sensor.example_sx1278_sensor_3_temperature
+              - sensor.example_sx1278_sensor_4_temperature
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Luftfuktighet · 24 timmar
+            hours_to_show: 24
+            entities:
+              - sensor.example_sx1278_sensor_1_humidity
+              - sensor.example_sx1278_sensor_2_humidity
+              - sensor.example_sx1278_sensor_3_humidity
+              - sensor.example_sx1278_sensor_4_humidity
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Temperatur · 7 dagar
+            hours_to_show: 168
+            entities:
+              - sensor.example_sx1278_sensor_1_temperature
+              - sensor.example_sx1278_sensor_2_temperature
+              - sensor.example_sx1278_sensor_3_temperature
+              - sensor.example_sx1278_sensor_4_temperature
+            grid_options:
+              columns: full
+              rows: auto
+        column_span: 2
+  - title: Belysning & uttag
+    path: styrning
+    icon: mdi:lightbulb-group-outline
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Inne
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_basement
+            primary: Källare
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:lightbulb
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_office
+            primary: Kontor
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:desk-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_hall
+            primary: Hall
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:ceiling-light
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_living_room
+            primary: Vardagsrum
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:floor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Ute
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_front
+            primary: Framsida
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_side
+            primary: Mellan
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_bedroom
+            primary: Sovrum
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_living_room
+            primary: Vardagsrum
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:outdoor-lamp
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Uttag
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outdoor_outlet
+            primary: Utomhus
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outlet_1
+            primary: Uttag 1
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_outlet_2
+            primary: Uttag 2
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_nexa_1
+            primary: Nexa 1
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_nexa_2
+            primary: Nexa 2
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:power-socket-eu
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: history-graph
+            title: Belysning · senaste 24 timmarna
+            hours_to_show: 24
+            entities:
+              - switch.example_sx1278_basement
+              - switch.example_sx1278_office
+              - switch.example_sx1278_hall
+              - switch.example_sx1278_living_room
+              - switch.example_sx1278_outdoor_front
+              - switch.example_sx1278_outdoor_side
+              - switch.example_sx1278_outdoor_bedroom
+              - switch.example_sx1278_outdoor_living_room
+            grid_options:
+              columns: full
+              rows: auto
+          - type: history-graph
+            title: Uttag · senaste 24 timmarna
+            hours_to_show: 24
+            entities:
+              - switch.example_sx1278_outdoor_outlet
+              - switch.example_sx1278_outlet_1
+              - switch.example_sx1278_outlet_2
+            grid_options:
+              columns: full
+              rows: auto
+  - title: RF LAB
+    path: rf-lab
+    icon: mdi:flask-outline
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: RF-kanaler · ej namngivna
+            subtitle: 433 MHz
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_rf_test_1
+            primary: RF-kanal 3
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:radio-tower
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_rf_test_2
+            primary: RF-kanal 4
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:radio-tower
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: switch.example_sx1278_rf_test_3
+            primary: RF-kanal 6
+            secondary: >-
+              {% if is_state(entity,'on') %}På · HA-status{% elif
+              is_state(entity,'off') %}Av · HA-status{% else %}Ej tillgänglig{%
+              endif %}
+            icon: mdi:radio-tower
+            color: >-
+              {% if is_state(entity,'on') %}amber{% elif is_state(entity,'off')
+              %}grey{% else %}disabled{% endif %}
+            tap_action:
+              action: toggle
+            icon_tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: 6
+              rows: auto
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Rörelsesensor
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:mushroom-template-card
+            entity: binary_sensor.example_door_motion
+            primary: Rörelse vid dörren
+            secondary: >-
+              {% if is_state(entity,'on') %}Rörelse registrerad{% elif
+              is_state(entity,'off') %}Ingen aktiv rörelsesignal{% else %}Ingen
+              avläsning{% endif %}
+            icon: mdi:motion-sensor
+            color: >-
+              {% if is_state(entity,'on') %}orange{% elif is_state(entity,'off')
+              %}green{% else %}grey{% endif %}
+            tap_action:
+              action: more-info
+            icon_tap_action:
+              action: more-info
+            hold_action:
+              action: more-info
+            double_tap_action:
+              action: none
+            grid_options:
+              columns: full
+              rows: auto
+          - type: history-graph
+            title: Rörelse vid dörren · 24 timmar
+            hours_to_show: 24
+            entities:
+              - binary_sensor.example_door_motion
+            grid_options:
+              columns: full
+              rows: auto
+      - type: grid
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:mushroom-title-card
+                title: Klimatgivare
+                subtitle: Temperatur och luftfuktighet
+              - type: grid
+                columns: 2
+                square: false
+                cards:
+                  - type: custom:mushroom-template-card
+                    entity: sensor.example_sx1278_sensor_1_temperature
+                    primary: Givare 1
+                    secondary: >-
+                      {% set t =
+                      states('sensor.example_sx1278_sensor_1_temperature') |
+                      float(none) -%}
+
+                      {% set h =
+                      states('sensor.example_sx1278_sensor_1_humidity') |
+                      float(none) -%}
+
+                      {{ (t | round(1) | string ~ ' °C') if t is not none else
+                      'Temp saknas' }}
+
+                      · {{ (h | round(0) | int | string ~ ' %') if h is not none
+                      else 'Fukt saknas' }}
+                    color: >-
+                      {% set t =
+                      is_number(states('sensor.example_sx1278_sensor_1_temperature'))
+                      -%}
+
+                      {% set h =
+                      is_number(states('sensor.example_sx1278_sensor_1_humidity'))
+                      -%}
+
+                      {{ 'green' if t and h else ('amber' if t or h else 'grey')
+                      }}
+                    icon: mdi:thermometer-water
+                    multiline_secondary: true
+                    tap_action:
+                      action: more-info
+                    hold_action:
+                      action: more-info
+                      entity: sensor.example_sx1278_sensor_1_humidity
+                  - type: custom:mushroom-template-card
+                    entity: sensor.example_sx1278_sensor_2_temperature
+                    primary: Givare 2
+                    secondary: >-
+                      {% set t =
+                      states('sensor.example_sx1278_sensor_2_temperature') |
+                      float(none) -%}
+
+                      {% set h =
+                      states('sensor.example_sx1278_sensor_2_humidity') |
+                      float(none) -%}
+
+                      {{ (t | round(1) | string ~ ' °C') if t is not none else
+                      'Temp saknas' }}
+
+                      · {{ (h | round(0) | int | string ~ ' %') if h is not none
+                      else 'Fukt saknas' }}
+                    color: >-
+                      {% set t =
+                      is_number(states('sensor.example_sx1278_sensor_2_temperature'))
+                      -%}
+
+                      {% set h =
+                      is_number(states('sensor.example_sx1278_sensor_2_humidity'))
+                      -%}
+
+                      {{ 'green' if t and h else ('amber' if t or h else 'grey')
+                      }}
+                    icon: mdi:thermometer-water
+                    multiline_secondary: true
+                    tap_action:
+                      action: more-info
+                    hold_action:
+                      action: more-info
+                      entity: sensor.example_sx1278_sensor_2_humidity
+                  - type: custom:mushroom-template-card
+                    entity: sensor.example_sx1278_sensor_3_temperature
+                    primary: Givare 3
+                    secondary: >-
+                      {% set t =
+                      states('sensor.example_sx1278_sensor_3_temperature') |
+                      float(none) -%}
+
+                      {% set h =
+                      states('sensor.example_sx1278_sensor_3_humidity') |
+                      float(none) -%}
+
+                      {{ (t | round(1) | string ~ ' °C') if t is not none else
+                      'Temp saknas' }}
+
+                      · {{ (h | round(0) | int | string ~ ' %') if h is not none
+                      else 'Fukt saknas' }}
+                    color: >-
+                      {% set t =
+                      is_number(states('sensor.example_sx1278_sensor_3_temperature'))
+                      -%}
+
+                      {% set h =
+                      is_number(states('sensor.example_sx1278_sensor_3_humidity'))
+                      -%}
+
+                      {{ 'green' if t and h else ('amber' if t or h else 'grey')
+                      }}
+                    icon: mdi:thermometer-water
+                    multiline_secondary: true
+                    tap_action:
+                      action: more-info
+                    hold_action:
+                      action: more-info
+                      entity: sensor.example_sx1278_sensor_3_humidity
+                  - type: custom:mushroom-template-card
+                    entity: sensor.example_sx1278_sensor_4_temperature
+                    primary: Givare 4
+                    secondary: >-
+                      {% set t =
+                      states('sensor.example_sx1278_sensor_4_temperature') |
+                      float(none) -%}
+
+                      {% set h =
+                      states('sensor.example_sx1278_sensor_4_humidity') |
+                      float(none) -%}
+
+                      {{ (t | round(1) | string ~ ' °C') if t is not none else
+                      'Temp saknas' }}
+
+                      · {{ (h | round(0) | int | string ~ ' %') if h is not none
+                      else 'Fukt saknas' }}
+                    color: >-
+                      {% set t =
+                      is_number(states('sensor.example_sx1278_sensor_4_temperature'))
+                      -%}
+
+                      {% set h =
+                      is_number(states('sensor.example_sx1278_sensor_4_humidity'))
+                      -%}
+
+                      {{ 'green' if t and h else ('amber' if t or h else 'grey')
+                      }}
+                    icon: mdi:thermometer-water
+                    multiline_secondary: true
+                    tap_action:
+                      action: more-info
+                    hold_action:
+                      action: more-info
+                      entity: sensor.example_sx1278_sensor_4_humidity
+            grid_options:
+              columns: full
+              rows: auto
+          - type: vertical-stack
+            cards:
+              - type: custom:mushroom-template-card
+                primary: RF-brytarstatus
+                secondary: |-
+                  {% set enheter = [
+                    'switch.example_sx1278_basement',
+                    'switch.example_sx1278_office',
+                    'switch.example_sx1278_hall',
+                    'switch.example_sx1278_living_room',
+                    'switch.example_sx1278_outdoor_front',
+                    'switch.example_sx1278_outdoor_side',
+                    'switch.example_sx1278_outdoor_bedroom',
+                    'switch.example_sx1278_outdoor_living_room',
+                    'switch.example_sx1278_outdoor_outlet',
+                    'switch.example_sx1278_outlet_1',
+                    'switch.example_sx1278_outlet_2',
+                    'switch.example_sx1278_nexa_1',
+                    'switch.example_sx1278_rf_test_1',
+                    'switch.example_sx1278_rf_test_2',
+                    'switch.example_sx1278_rf_test_3',
+                    'switch.example_sx1278_nexa_2'
+                  ] -%}
+                  {% set ns = namespace(on=0, tillgangliga=0) -%}
+                  {% for e in enheter -%}
+                    {% if is_state(e, 'on') %}{% set ns.on = ns.on + 1 %}{% endif -%}
+                    {% if states(e) in ['on', 'off'] %}{% set ns.tillgangliga = ns.tillgangliga + 1 %}{% endif -%}
+                  {% endfor -%}
+                  {{ ns.on }} på · {{ ns.tillgangliga }}/16 tillgängliga i HA
+                icon: mdi:radio-tower
+                color: blue
+                multiline_secondary: true
+                tap_action:
+                  action: none
+              - type: custom:mushroom-chips-card
+                alignment: start
+                chips:
+                  - type: template
+                    entity: switch.example_sx1278_basement
+                    content: Källare
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_basement', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_basement', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_basement', 'on') else
+                      ('grey' if is_state('switch.example_sx1278_basement',
+                      'off') else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_office
+                    content: Kontor
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_office', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_office', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_office', 'on') else
+                      ('grey' if is_state('switch.example_sx1278_office',
+                      'off') else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_hall
+                    content: Hall
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_hall', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_hall', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if is_state('switch.example_sx1278_hall',
+                      'on') else ('grey' if
+                      is_state('switch.example_sx1278_hall', 'off') else
+                      'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_living_room
+                    content: Vardagsrum
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_living_room', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_living_room', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_living_room', 'on')
+                      else ('grey' if
+                      is_state('switch.example_sx1278_living_room', 'off')
+                      else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_outdoor_front
+                    content: Ute framsida
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_outdoor_front', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_outdoor_front', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_outdoor_front', 'on')
+                      else ('grey' if
+                      is_state('switch.example_sx1278_outdoor_front', 'off')
+                      else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_outdoor_side
+                    content: Ute mellan
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_outdoor_side', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_outdoor_side', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_outdoor_side', 'on') else
+                      ('grey' if is_state('switch.example_sx1278_outdoor_side',
+                      'off') else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_outdoor_bedroom
+                    content: Ute sovrum
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_outdoor_bedroom', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_outdoor_bedroom', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_outdoor_bedroom', 'on') else
+                      ('grey' if is_state('switch.example_sx1278_outdoor_bedroom',
+                      'off') else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_outdoor_living_room
+                    content: Ute vardagsrum
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_outdoor_living_room', 'on')
+                      else ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_outdoor_living_room', 'off')
+                      else 'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_outdoor_living_room', 'on')
+                      else ('grey' if
+                      is_state('switch.example_sx1278_outdoor_living_room', 'off')
+                      else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_outdoor_outlet
+                    content: Utomhusuttag
+                    icon: >-
+                      {{ 'mdi:circle' if
+                      is_state('switch.example_sx1278_outdoor_outlet', 'on') else
+                      ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_outdoor_outlet', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if
+                      is_state('switch.example_sx1278_outdoor_outlet', 'on') else
+                      ('grey' if is_state('switch.example_sx1278_outdoor_outlet',
+                      'off') else 'red') }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+                    entity: switch.example_sx1278_outlet_1
+                    content: Uttag 1
+                    icon: >-
+                      {{ 'mdi:circle' if is_state('switch.example_sx1278_outlet_1',
+                      'on') else ('mdi:circle-outline' if
+                      is_state('switch.example_sx1278_outlet_1', 'off') else
+                      'mdi:help-circle-outline') }}
+                    icon_color: >-
+                      {{ 'amber' if is_state('switch.example_sx1278_outlet_1',
+                      'on') else ('grey' if
+                      is_state('switch.example_sx1278_outlet_1', 'off') else 'red')
+                      }}
+                    tap_action:
+                      action: more-info
+                  - type: template
+      - type: grid
+        cards:
+          - type: custom:expander-card
+            grid_options:
+              columns: full
+              rows: auto
+            expanded: false
+            clear-children: true
+            padding: 8px
+            child-padding: 0px
+            title-card-button-overlay: true
+            title-card:
+              type: custom:mushroom-template-card
+              primary: SX1278 · RF-diagnostik
+              secondary: 433,92 MHz
+              icon: mdi:radio-tower
+              color: blue
+              tap_action:
+                action: none
+              icon_tap_action:
+                action: none
+            cards:
+              - type: markdown
+                content: |-
+                  {% set dev = device_id('switch.example_sx1278_office') %}
+                  {% set ids = device_entities(dev) if dev else [] %}
+                  {% set rf = namespace(rx=none, tx_total=0, tx_seen=0, tx_rows=[], rx_rows=[]) %}
+                  {% for entity in ids if entity.startswith('sensor.') %}
+                    {% set name = state_attr(entity, 'friendly_name') or '' %}
+                    {% set value = states(entity) %}
+                    {% if name.endswith('RX giltiga FT007TH-paket') %}
+                      {% set rf.rx = value | int if is_number(value) else none %}
+                    {% elif 'RX givare ' in name and name.endswith(' senast mottaget') %}
+                      {% set number = name.split('RX givare ')[-1].split(' ')[0] %}
+                      {% set rf.rx_rows = rf.rx_rows + [(number, value)] %}
+                    {% elif name.endswith(' TX slutförda') and is_number(value) %}
+                      {% set count = value | int %}
+                      {% set rf.tx_total = rf.tx_total + count %}
+                      {% set rf.tx_seen = rf.tx_seen + 1 %}
+                      {% if count > 0 %}
+                        {% set label = name[:-(' TX slutförda' | length)] %}
+                        {% set rf.tx_rows = rf.tx_rows + [(label, count)] %}
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                  {% if not dev %}
+                  **SX1278 hittades inte.** Kontrollera kontorslampans entitets-ID.
+                  {% elif rf.rx is none and not rf.tx_seen and not rf.rx_rows %}
+                  **Diagnostiken är inte tillgänglig.**
+                  {% else %}
+                  | Sedan omstart | Antal |
+                  | :--- | ---: |
+                  | Giltiga FT007TH-paket | {{ rf.rx if rf.rx is not none else '–' }} |
+                  | Slutförda sändningar | {{ rf.tx_total if rf.tx_seen else '–' }} |
+
+                  {% if rf.rx_rows %}
+                  **Senast mottaget per givare**
+
+                  | Givare | Tid sedan senaste paket |
+                  | :--- | ---: |
+                  {% for number, age in rf.rx_rows | sort -%}
+                  | {{ number }} | {{ (age | int) ~ ' s' if is_number(age) else 'Väntar på värde' }} |
+                  {% endfor %}
+                  {% endif %}
+                  {% if rf.tx_rows %}
+                  **Sändningar per lampa och uttag**
+
+                  | Enhet | Antal | Senaste sändtid |
+                  | :--- | ---: | ---: |
+                  {% for label, count in rf.tx_rows | sort -%}
+                  {% set last = namespace(ms=none) -%}
+                  {% for entity in ids if state_attr(entity, 'friendly_name') == label ~ ' TX senaste tid' -%}
+                    {% set last.ms = states(entity) -%}
+                  {% endfor -%}
+                  | {{ label }} | {{ count }} | {{ (last.ms | int) ~ ' ms' if is_number(last.ms) else '–' }} |
+                  {% endfor %}
+                  {% endif %}
+                  {% endif %}
+  - title: Solschema
+    path: solschema
+    icon: mdi:weather-sunset
+    type: sections
+    max_columns: 4
+    header:
+      layout: start
+      card:
+        type: markdown
+        content: '## Solschema
+
+
+          Tryck på enhetens namn för att lägga till eller ta bort den ur schemat. Soltider får 0–5 minuters
+          slump. Egna klockslag är fasta.'
+    sections:
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Utebelysning
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_ute_framsida
+                primary: Utelampa Framsida
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:outdoor-lamp
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_ute_framsida_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_ute_framsida_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_framsida_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_framsida_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_framsida_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_framsida_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_ute_mellan
+                primary: Utelampa Mellan
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:outdoor-lamp
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_ute_mellan_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_ute_mellan_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_mellan_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_mellan_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_mellan_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_mellan_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_ute_sovrum
+                primary: Utelampa Sovrum
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:outdoor-lamp
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_ute_sovrum_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_ute_sovrum_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_sovrum_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_sovrum_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_sovrum_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_sovrum_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_ute_vardagsrum
+                primary: Utelampa Vardagsrum
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:outdoor-lamp
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_ute_vardagsrum_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_ute_vardagsrum_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_vardagsrum_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_vardagsrum_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_ute_vardagsrum_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_ute_vardagsrum_slack
+                        name: Släck kl.
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Innebelysning
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_kontor
+                primary: Kontorslampa
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:lightbulb-outline
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_kontor_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_kontor_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_kontor_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_kontor_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_kontor_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_kontor_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_hallen
+                primary: Lampa Hallen
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:lightbulb-outline
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_hallen_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_hallen_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_hallen_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_hallen_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_hallen_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_hallen_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_vardagsrum
+                primary: Vardagsrum Lampa
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:lightbulb-outline
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_vardagsrum_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_vardagsrum_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_vardagsrum_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_vardagsrum_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_vardagsrum_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_vardagsrum_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_kallare
+                primary: Lampa Källare
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:lightbulb-outline
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_kallare_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_kallare_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_kallare_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_kallare_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_kallare_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_kallare_slack
+                        name: Släck kl.
+      - type: grid
+        cards:
+          - type: custom:mushroom-title-card
+            title: Uttag
+            grid_options:
+              columns: full
+              rows: auto
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_nexa_1
+                primary: Nexa 1
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:power-socket-eu
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_nexa_1_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_nexa_1_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_nexa_1_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_nexa_1_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_nexa_1_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_nexa_1_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_nexa_2
+                primary: Nexa 2
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:power-socket-eu
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_nexa_2_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_nexa_2_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_nexa_2_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_nexa_2_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_nexa_2_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_nexa_2_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_utomhus_uttag
+                primary: Utomhus Uttag
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:power-socket-eu
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_utomhus_uttag_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_utomhus_uttag_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_utomhus_uttag_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_utomhus_uttag_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_utomhus_uttag_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_utomhus_uttag_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_uttag_1
+                primary: Uttag 1
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:power-socket-eu
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_uttag_1_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_uttag_1_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_uttag_1_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_uttag_1_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_uttag_1_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_uttag_1_slack
+                        name: Släck kl.
+          - type: custom:stack-in-card
+            grid_options:
+              columns: full
+              rows: auto
+            cards:
+              - type: custom:mushroom-template-card
+                entity: input_boolean.cc1101_sol_uttag_2
+                primary: Uttag 2
+                secondary: '{{ ''Med i schemat'' if is_state(entity, ''on'') else (''Utanför schemat'' if
+                  is_state(entity, ''off'') else ''Status saknas'') }}'
+                icon: mdi:power-socket-eu
+                color: '{{ ''amber'' if is_state(entity, ''on'') else ''grey'' }}'
+                tap_action:
+                  action: toggle
+                icon_tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+              - type: custom:mushroom-select-card
+                entity: input_select.cc1101_sol_uttag_2_lage
+                name: Schemaläge
+                icon: mdi:calendar-clock
+                secondary_info: none
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: input_select.cc1101_sol_uttag_2_lage
+                    state:
+                      - Solnedgång + egen släcktid
+                      - Egna tider
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_uttag_2_lage
+                          state: Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_uttag_2_tand
+                        name: Tänd kl.
+                    - type: conditional
+                      conditions:
+                        - condition: state
+                          entity: input_select.cc1101_sol_uttag_2_lage
+                          state:
+                            - Solnedgång + egen släcktid
+                            - Egna tider
+                      row:
+                        entity: input_datetime.cc1101_sol_uttag_2_slack
+                        name: Släck kl.
+    cards: []
